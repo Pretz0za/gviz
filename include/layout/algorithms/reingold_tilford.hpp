@@ -29,11 +29,11 @@ public:
 
     Configuration() = default;
 
-    double min_separation = 1000.0;
+    double min_separation = 100.0;
     double layer_separation = 500.0;
     double step_animation_seconds = 0.3;
-    double radius = 20.0;
-    Direction direction = Direction::Down;
+    double radius = 50.0;
+    Direction direction = Direction::Up;
     uint8_t dimension = 2;
 
     Configuration WithMinSeparation(double newSep) {
@@ -102,8 +102,6 @@ private:
     double rOffset = 0.0;
     double currsep = 0.0;
     double totalNewSeparation = 0.0;
-
-    std::vector<NodeID> abandonedLMosts;
 
     explicit ComparisonState(std::generator<AdjEntry> gen)
         : generator(std::move(gen)), it(generator.begin()) {}

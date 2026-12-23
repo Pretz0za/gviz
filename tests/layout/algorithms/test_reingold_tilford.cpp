@@ -36,6 +36,7 @@ TEST_CASE("Single node places at origin", "[layout][algorithms][reingold_tilford
   auto nodes = std::vector<NodeID>(g.Nodes().begin(), g.Nodes().end());
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, nodes[0], &cfg);
   alg.PlaceAll();
 
@@ -51,6 +52,7 @@ TEST_CASE("Root with two leaves is symmetric", "[layout][algorithms][reingold_ti
   g.AddEdge(n[0], n[2]);
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, n[0], &cfg);
   alg.PlaceAll();
 
@@ -74,6 +76,7 @@ TEST_CASE("Binary tree depth 2 is finite and level-correct",
   g.AddEdge(n[2], n[6]);
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, n[0], &cfg);
   alg.PlaceAll();
 
@@ -104,6 +107,7 @@ TEST_CASE("Path stays at constant x", "[layout][algorithms][reingold_tilford]") 
   g.AddEdge(n[2], n[3]);
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, n[0], &cfg);
   alg.PlaceAll();
 
@@ -124,6 +128,7 @@ TEST_CASE("Wider tree has no overlap among siblings or leaves",
   g.AddEdge(n[2], n[5]);
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, n[0], &cfg);
   alg.PlaceAll();
 
@@ -149,6 +154,7 @@ TEST_CASE("Skewed-then-branching chain keeps constant x until it branches",
   g.AddEdge(n[3], n[5]);
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, n[0], &cfg);
   alg.PlaceAll();
 
@@ -175,6 +181,7 @@ TEST_CASE("Stepwise PlaceNext reaches the same terminal state as PlaceAll",
   g.AddEdge(n[2], n[6]);
 
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   cfg.step_animation_seconds = 0.01;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, n[0], &cfg);
 
@@ -204,6 +211,7 @@ namespace {
 
 void CheckNoOverlapPerLevel(Graph &g, NodeID root) {
   ReingoldTilfordLayoutAlgorithm<Graph>::Configuration cfg;
+  cfg.direction = ReingoldTilfordLayoutAlgorithm<Graph>::Configuration::Direction::Down;
   ReingoldTilfordLayoutAlgorithm<Graph> alg(g, root, &cfg);
   alg.PlaceAll();
 

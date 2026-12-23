@@ -1,118 +1,156 @@
-#include "ds/vector.hpp"
-#include "graph/decorated_graph.hpp"
+#include "../tests/helpers/real_graphs.hpp"
+#include "graph/community/leiden.hpp"
 #include "graph/graph.hpp"
-#include "graph/subgraph.hpp"
-#include "layout/algorithms/force_directed.hpp"
+#include "layout/algorithms/open_ord.hpp"
+#include "layout/components/position.hpp"
 #include "layout/components/radius.hpp"
-#include "layout/physics/force_model/linlog.hpp"
-#include "layout/types.hpp"
+#include "render/components/color.hpp"
 #include "render/renderer.hpp"
-#include <cstdint>
-#include <string>
-
-#ifdef GVIZ_DEBUG_CHARTS
-#include "layout/components/force_atlas_heat.hpp"
-#include "layout/components/physics.hpp"
 #include <cmath>
-#include <cstdio>
-#endif
+#include <cstdint>
+#include <limits>
+#include <unordered_map>
+#include <vector>
 
-Graph BuildRectMesh(size_t length, size_t width) {
+static Graph BuildLesMiserables() {
   Graph g;
-  for (size_t i = 0; i < length; i++)
-    for (size_t j = 0; j < width; j++)
-      g.AddNode();
-
-  for (size_t i = 0; i < length; i++) {
-    for (size_t j = 0; j < width; j++) {
-      size_t idx = i * width + j;
-      if (j + 1 < width)
-        g.AddEdge(NodeID(idx), NodeID(i * width + (j + 1)), 1.0f);
-      if (i + 1 < length)
-        g.AddEdge(NodeID(idx), NodeID((i + 1) * width + j), 1.0f);
-    }
-  }
-
-  // g.AddUndirectedEdge(NodeID(0), NodeID((length - 1) * width + width - 1),
-  //                     1.0f);
-  // g.AddUndirectedEdge(NodeID(0), NodeID((length - 1) * width), 1.0f);
-  // g.AddUndirectedEdge(NodeID(0), NodeID(width - 1), 1.0f);
-  // g.AddUndirectedEdge(NodeID(width - 1), NodeID((length - 1) * width), 1.0);
-  // g.AddUndirectedEdge(NodeID(width - 1),
-  //                     NodeID((length - 1) * width + width - 1), 1.0);
-  // g.AddUndirectedEdge(NodeID((length - 1) * width),
-  //                     NodeID((length - 1) * width + width - 1), 1.0);
-  //
+  std::vector<NodeID> nodes;
+  nodes.reserve(test_helpers::kLesMiserablesNodeCount);
+  for (uint32_t i = 0; i < test_helpers::kLesMiserablesNodeCount; i++)
+    nodes.push_back(g.AddNode());
+  for (const auto &e : test_helpers::kLesMiserablesEdges)
+    g.AddEdge(nodes[e.u], nodes[e.v], static_cast<float>(e.w));
   return g;
 }
 
+static uint32_t PackColor(float r, float g, float b, float a) {
+  auto c = [](float v) { return static_cast<uint32_t>(v * 255.0f) & 0xFFu; };
+  return (c(r) << 24) | (c(g) << 16) | (c(b) << 8) | c(a);
+}
+
+// Golden-angle hue stepping: successive communities land far apart on the
+// hue wheel regardless of how many communities there turn out to be.
+static uint32_t CommunityColor(uint32_t index) {
+  float hue = std::fmod(index * 137.508f, 360.0f);
+  float s = 0.65f, v = 0.95f;
+  float cc = v * s;
+  float x = cc * (1.0f - std::fabs(std::fmod(hue / 60.0f, 2.0f) - 1.0f));
+  float m = v - cc;
+  float r, g, b;
+  if (hue < 60) { r = cc; g = x; b = 0; }
+  else if (hue < 120) { r = x; g = cc; b = 0; }
+  else if (hue < 180) { r = 0; g = cc; b = x; }
+  else if (hue < 240) { r = 0; g = x; b = cc; }
+  else if (hue < 300) { r = x; g = 0; b = cc; }
+  else { r = cc; g = 0; b = x; }
+  return PackColor(r + m, g + m, b + m, 1.0f);
+}
+
+// OpenOrd's native coordinate scale is whatever the annealing schedule's
+// temperature/density balance happens to settle at, not a fixed unit -- so
+// the final positions are re-centered and rescaled to a fixed canvas here,
+// purely for rendering. Done after the algorithm has fully converged, so it
+// never feeds back into the physics.
+static void RescaleToCanvas(DenseComponentPool<PositionComponent> *positions,
+                            double targetSpan) {
+  double minX = std::numeric_limits<double>::infinity(), maxX = -minX;
+  double minY = std::numeric_limits<double>::infinity(), maxY = -minY;
+  for (const auto &p : positions->Data()) {
+    minX = std::fmin(minX, p.pos[0]);
+    maxX = std::fmax(maxX, p.pos[0]);
+    minY = std::fmin(minY, p.pos[1]);
+    maxY = std::fmax(maxY, p.pos[1]);
+  }
+  double spanX = std::fmax(maxX - minX, 1e-9);
+  double spanY = std::fmax(maxY - minY, 1e-9);
+  double scaleX = targetSpan / spanX;
+  double scaleY = targetSpan / spanY;
+  double centerX = (minX + maxX) / 2.0, centerY = (minY + maxY) / 2.0;
+  for (auto &p : positions->Data()) {
+    p.pos[0] = (p.pos[0] - centerX) * scaleX;
+    p.pos[1] = (p.pos[1] - centerY) * scaleY;
+  }
+}
+
 int main() {
-  Graph parent = BuildRectMesh(30, 30);
-  Subgraph g(parent);
-  for (auto nid : parent.Nodes()) {
+  Graph g = BuildLesMiserables();
 
-    // if (nid.Raw() % 7 != 1) {
-    g.AddNode(nid);
-    // }
-  }
-  ForceDirectedLayoutAlgorithm<Subgraph, LinLog<Subgraph>>::Configuration
-      forceDirectedConfig;
-  ForceDirectedLayoutAlgorithm<Subgraph, LinLog<Subgraph>>
-      forceDirected{g, &forceDirectedConfig};
-  DecoratedGraph<Subgraph> &dg = forceDirected.Decorated();
+  LeidenCommunityDetector<Graph>::Configuration leidenConfig;
+  // At gamma=0.05 (CPM's default-scale resolution) Leiden finds one
+  // dominant community covering ~70% of the graph plus a scattering of
+  // singletons -- technically correct (it's genuinely the best-connected
+  // partition at that resolution) but it reads as "one blob" on screen.
+  // A higher gamma trades some of that structural purity for a partition
+  // that's actually legible as multiple clusters.
+  leidenConfig.gamma = 0.3;
+  leidenConfig.theta = 0.1;
+  leidenConfig.seed = 7;
+  LeidenCommunityDetector<Graph> leiden(g, &leidenConfig);
+  leiden.Run();
 
-  auto radii = dg.nodeSpace.SetPool<RadiusComponent>(RadiusFunction::MANUAL);
-  for (uint32_t i = 0; i < radii->Size(); i++) {
-    if (i % 5 == 7) {
-      radii->Data()[i].radius *= 4;
-    }
+  auto *communities = leiden.Decorated().nodeSpace.GetPool<CommunityComponent>();
+
+  std::unordered_map<uint32_t, uint32_t> communityIndex;
+  for (uint32_t i = 0; i < communities->Size(); i++) {
+    uint32_t id = communities->Find(i)->community.Raw();
+    communityIndex.try_emplace(id, static_cast<uint32_t>(communityIndex.size()));
   }
+
+  OpenOrdLayoutAlgorithm<Graph>::Configuration layoutConfig;
+  layoutConfig.totalIterations = 150;
+  layoutConfig.minGraphSize = 1000;
+  // The default density weight/cellSize are deliberately generic (see
+  // DensityGridSystem::Configuration); Les Miserables' edge weights run up
+  // to 31, so density needs to be tuned up to actually compete with
+  // attraction at this graph's scale instead of being swamped by it. Damping
+  // is scaled down too: at the shipped default, the Gauss-Seidel
+  // barrier-jump pulls so decisively toward each neighborhood's centroid
+  // that repeated application collapses the whole layout onto its dominant
+  // eigenvector -- a near-perfect line -- regardless of density weight;
+  // weaker damping lets density actually compete often enough to keep both
+  // dimensions alive.
+  layoutConfig.densityConfig.weight = 1e7;
+  layoutConfig.densityConfig.cellSize = 100.0;
+  for (AnnealingPhase &phase : layoutConfig.finalPhases)
+    phase.damping *= 0.01;
+  OpenOrdLayoutAlgorithm<Graph> layout(g, &layoutConfig);
+  layout.RunCoarsening();
+  layout.BeginLevel();
+
+  auto &dg = layout.Decorated();
+  auto *colors = dg.nodeSpace.SetPool<ColorComponent>();
+  for (uint32_t i = 0; i < colors->Size(); i++) {
+    uint32_t id = communities->Find(i)->community.Raw();
+    colors->Find(i)->color = CommunityColor(communityIndex[id]);
+  }
+
+  auto *radii = dg.nodeSpace.SetPool<RadiusComponent>(MANUAL);
+  for (uint32_t i = 0; i < radii->Size(); i++)
+    radii->Find(i)->radius = 10.0;
 
   Renderer renderer(1280, 720, "gviz renderDemo", dg);
+  renderer.SetLockToFit(true);
+  renderer.SetEdgeColor(0.5f, 0.5f, 0.5f, 0.35f);
 
 #ifdef GVIZ_DEBUG_CHARTS
-  renderer.DebugConfigs().Add("Force Directed", forceDirectedConfig);
-  renderer.DebugConfigs().Add("LinLog", forceDirectedConfig.forceModelConfig);
-  renderer.DebugConfigs().Add("Gravity", forceDirectedConfig.gravityConfig);
-  renderer.DebugConfigs().Add("Randomized Placement", forceDirectedConfig.randomizedConfig);
-  renderer.DebugConfigs().Add("Heat", forceDirectedConfig.heatConfig);
-
-  renderer.DebugCharts().With<PhysicsComponent>(
-      "disp", [](const std::vector<PhysicsComponent> &frame) {
-        double sum = 0.0;
-        double sumX = 0.0, sumY = 0.0;
-        for (const PhysicsComponent &p : frame) {
-          sum += std::sqrt(p.disp[0] * p.disp[0] + p.disp[1] * p.disp[1] +
-                           p.disp[2] * p.disp[2]);
-          sumX += p.disp[0];
-          sumY += p.disp[1];
-        }
-        double avg = frame.empty() ? 0.0 : sum / frame.size();
-        return std::vector<ChartDataPoint>{
-            {"avg magnitude", avg}, {"sum X", sumX}, {"sum Y", sumY}};
-      });
-
-  renderer.DebugCharts().With<ForceAtlasHeatComponent>(
-      "heat", [](const std::vector<ForceAtlasHeatComponent> &frame) {
-        double heatSum = 0.0;
-        double forceL2Sum = 0.0;
-        for (const ForceAtlasHeatComponent &h : frame) {
-          heatSum += h.swinging;
-          forceL2Sum += L2Norm(h.oldForce, 3);
-        }
-        double heatAvg = frame.empty() ? 0.0 : heatSum / frame.size();
-        double forceL2Avg = frame.empty() ? 0.0 : forceL2Sum / frame.size();
-
-        return std::vector<ChartDataPoint>{{"avg swinging", heatAvg},
-                                           {"avg forceL2", forceL2Avg}};
-      });
+  renderer.DebugConfigs().Add("Leiden", leidenConfig);
+  renderer.DebugConfigs().Add("OpenOrd", layoutConfig);
 #endif
 
-  renderer.SetLockToFit(true);
-
+  bool rescaled = false;
   while (renderer.Frame(dg)) {
-    for (size_t i = 0; i < 20; i++)
-      forceDirected.Tick();
+    for (int i = 0; i < 5 && !layout.Done(); i++) {
+      if (layout.LevelDone()) {
+        if (!layout.AdvanceLevel())
+          break;
+      } else {
+        layout.Tick();
+      }
+    }
+    if (layout.Done() && !rescaled) {
+      RescaleToCanvas(dg.nodeSpace.GetPool<PositionComponent>(), 900.0);
+      rescaled = true;
+    }
   }
 
   return 0;

@@ -55,9 +55,11 @@ void ConfigWindow::Render(bool &open) {
   }
 
   for (Entry &entry : m_entries) {
+    ImGui::PushID(entry.label.c_str());
     ImGui::SeparatorText(entry.label.c_str());
     for (ConfigField &field : entry.config->Fields())
       RenderField(field);
+    ImGui::PopID();
   }
 
   ImGui::End();

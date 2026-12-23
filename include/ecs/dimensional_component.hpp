@@ -91,6 +91,8 @@ public:
 
   inline size_t Size() const { return m_data.Size(); }
 
+  inline std::vector<double> TakeStorage() { return std::move(m_storage); }
+
 private:
   std::vector<double> m_storage;
   uint8_t m_dim = 3;

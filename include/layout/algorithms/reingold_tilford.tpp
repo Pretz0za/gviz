@@ -220,21 +220,6 @@ void ReingoldTilfordLayoutAlgorithm<G>::advanceComparison() {
   }
 
   DenseNodeID lcaDense = m_view.MapToDense(s.leastCommonAncestor);
-  RTNodeDecorator *lcaDec = m_rtDecorators->Find(lcaDense.Raw());
-  double center = lcaDec->offsets.back() / 2.0;
-  for (double &offset : lcaDec->offsets)
-    offset -= center;
-  lcaDec->lMax += center;
-  lcaDec->rMax -= center;
-
-  m_rtDecorators->Find(m_view.MapToDense(lcaDec->lMost).Raw())->offsets.back() +=
-      center;
-  if (lcaDec->rMost != lcaDec->lMost)
-    m_rtDecorators->Find(m_view.MapToDense(lcaDec->rMost).Raw())
-        ->offsets.back() += center;
-  for (NodeID abandoned : s.abandonedLMosts)
-    m_rtDecorators->Find(m_view.MapToDense(abandoned).Raw())->offsets.back() -=
-        center;
 
   clearComparisonHighlight();
   m_visible->Set(lcaDense);
@@ -320,6 +305,10 @@ template <GraphLike G> void ReingoldTilfordLayoutAlgorithm<G>::comparisonStep() 
     newSeparation += delta;
   }
 
+  for (uint32_t i = 0; i < s.currRightSubtreeIdx + 1; i++) {
+    offsets[i] -= newSeparation / 2.0;
+  }
+
   s.totalNewSeparation += newSeparation;
   s.currsep = 1.0;
 
@@ -339,10 +328,10 @@ template <GraphLike G> void ReingoldTilfordLayoutAlgorithm<G>::updateExtent() {
   DenseNodeID rightDense = m_view.MapToDense(rightSubtree);
   RTNodeDecorator *rightDec = m_rtDecorators->Find(rightDense.Raw());
 
-  lcaDec->lMax = std::max(firstChildDec->lMax + lcaDec->offsets[0],
+  lcaDec->lMax = std::max(firstChildDec->lMax - lcaDec->offsets[0],
                           rightDec->lMax -
                               lcaDec->offsets[s.currRightSubtreeIdx]);
-  lcaDec->rMax = std::max(firstChildDec->rMax - lcaDec->offsets[0],
+  lcaDec->rMax = std::max(firstChildDec->rMax + lcaDec->offsets[0],
                           rightDec->rMax +
                               lcaDec->offsets[s.currRightSubtreeIdx]);
 }
@@ -376,7 +365,6 @@ bool ReingoldTilfordLayoutAlgorithm<G>::comparisonConclude() {
       rlNext = rlDec->threadTo;
     double rStep = rlDec->offsets.front();
 
-    s.abandonedLMosts.push_back(lcaDec->lMost);
     RTNodeDecorator *lMostDec =
         m_rtDecorators->Find(m_view.MapToDense(lcaDec->lMost).Raw());
     lMostDec->threadTo = rlNext;
