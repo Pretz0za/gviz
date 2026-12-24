@@ -12,6 +12,37 @@ if(ENABLE_ASAN)
     add_link_options(-fsanitize=address)
 endif()
 
+# --- Release-only perf flags (profile-driven; see task notes for details) ---
+# LTO/IPO: lets the compiler inline across static-library boundaries (e.g.
+# the one-line Graph::GetWeight accessor, called from header-only hot code
+# in a different translation unit/library). Must be set before the targets
+# below are created, since that's when CMAKE_INTERPROCEDURAL_OPTIMIZATION is
+# read as each target's default. Only turned on where the toolchain actually
+# supports it, so configuring elsewhere doesn't hard-fail.
+include(CheckIPOSupported)
+check_ipo_supported(RESULT GVIZ_IPO_SUPPORTED OUTPUT GVIZ_IPO_ERROR)
+if(GVIZ_IPO_SUPPORTED AND CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
+endif()
+
+# -march=native: this-machine-only codegen for the hand-written vector math
+# in include/ds/vector.hpp (Distance()/Vecaxpy(), called per-node per-
+# iteration by the layout engine), which otherwise only gets SSE2. Applies
+# to CMAKE_C_FLAGS_RELEASE too since vendored `planar` (third-party/
+# boyerMyrvold/*.c) is C. Compiler support is checked so a toolchain that
+# rejects the flag doesn't hard-break configuration.
+include(CheckCCompilerFlag)
+include(CheckCXXCompilerFlag)
+check_c_compiler_flag("-march=native" GVIZ_C_HAS_MARCH_NATIVE)
+check_cxx_compiler_flag("-march=native" GVIZ_CXX_HAS_MARCH_NATIVE)
+if(GVIZ_C_HAS_MARCH_NATIVE)
+    string(APPEND CMAKE_C_FLAGS_RELEASE " -march=native")
+endif()
+if(GVIZ_CXX_HAS_MARCH_NATIVE)
+    string(APPEND CMAKE_CXX_FLAGS_RELEASE " -march=native")
+endif()
+# --- end Release-only perf flags ---
+
 option(GVIZ_DEBUG_CHARTS "Enable ChartRecorder instrumentation of component pools" OFF)
 
 # gviz (and everything it statically links, e.g. `planar` below) builds as a
