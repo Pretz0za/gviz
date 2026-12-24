@@ -17,6 +17,7 @@ OpenOrdPhysicsSystem<G>::OpenOrdPhysicsSystem(DecoratedGraph<View> &dg,
     : m_config(RequireConfiguration(config)), m_view(dg.graph),
       m_density(density),
       m_positions(dg.template GetNodePool<PositionComponent>()),
+      m_distanceCalc(dg),
       m_dimension(dg.dimension), m_rng(m_config->randomSeed) {
   if (m_positions == nullptr)
     throw MissingResourceException<PositionComponent>();
@@ -79,7 +80,7 @@ void OpenOrdPhysicsSystem<G>::UpdateNode(DenseNodeID v,
     if (u == v)
       continue;
     const PositionComponent *uPos = m_positions->Find(u.Raw());
-    double d = Distance(currPos, uPos->pos, m_dimension);
+    double d = m_distanceCalc.BetweenNodes(v, u);
     double w = static_cast<double>(m_view->GetWeight(adj.edge));
     neighbors.push_back({uPos->pos, w, d});
     if (d < closestDist) {

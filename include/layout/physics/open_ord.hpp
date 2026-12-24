@@ -7,6 +7,7 @@
 #include "layout/annealing/phase.hpp"
 #include "layout/components/position.hpp"
 #include "layout/density/density_grid.hpp"
+#include "layout/helpers/distance.hpp"
 #include <cstdint>
 #include <random>
 #include <vector>
@@ -64,6 +65,7 @@ private:
   View *m_view;
   DensityGridSystem<View> *m_density;
   DenseComponentPool<PositionComponent> *m_positions;
+  DistanceCalculationSystem<View> m_distanceCalc;
   uint8_t m_dimension;
   std::mt19937 m_rng;
 };

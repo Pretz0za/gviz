@@ -1,10 +1,12 @@
 #pragma once
 
 #include "concept/graphLike.hpp"
+#include "graph/components/degree.hpp"
 #include "graph/decorated_graph.hpp"
 #include "graph/undirected_view.hpp"
 #include "layout/annealing/schedule.hpp"
 #include "layout/components/position.hpp"
+#include "layout/components/radius.hpp"
 #include "layout/density/density_grid.hpp"
 #include "layout/physics/open_ord.hpp"
 #include <memory>
@@ -25,6 +27,20 @@ public:
       : m_view(&graph), m_dg(m_view) {
     m_dg.dimension = dimension;
     m_positions = m_dg.template SetNodePool<PositionComponent>(dimension);
+
+    // Size nodes by degree (Michaelis-Menten saturation, see
+    // RadiusComponent) so OpenOrdPhysicsSystem's DistanceCalculationSystem
+    // sees real, non-uniform node boundaries instead of defaulting to a
+    // flat MANUAL radius for every node.
+    auto *degree = m_dg.template SetNodePool<DegreeComponent>();
+    for (uint32_t i = 0; i < graph.Size(); i++) {
+      NodeID sparse = graph.MapToSparse(DenseNodeID{i});
+      DegreeComponent *d = degree->Find(i);
+      d->in = graph.InDegree(sparse);
+      d->out = graph.OutDegree(sparse);
+    }
+    m_dg.template SetNodePool<RadiusComponent>(MICHEALIS_MENTEN, degree);
+
     m_density = std::make_unique<DensityGridSystem<View>>(m_dg, densityConfig);
     m_physics = std::make_unique<OpenOrdPhysicsSystem<GT>>(m_dg, m_density.get(), physicsConfig);
   }
