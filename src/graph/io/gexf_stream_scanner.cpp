@@ -1,6 +1,7 @@
 #include "gexf_stream_scanner.hpp"
 
 #include <stdexcept>
+#include <string_view>
 
 bool GexfStreamScanner::Fill() {
   if (m_eof)
@@ -70,8 +71,15 @@ GexfStreamScanner::NextElement(const std::string &tagOpen,
                                const std::string &sectionClose) {
   while (true) {
     size_t openPos = m_buffer.find(tagOpen);
-    size_t closePos = m_buffer.find(sectionClose);
     bool haveOpen = openPos != std::string::npos;
+
+    // closePos only changes the outcome below when it is < openPos, so once
+    // tagOpen is found there is no need to scan the (potentially huge) rest
+    // of the buffer for sectionClose -- bound the search to the prefix
+    // before openPos, which any match affecting the outcome must start in.
+    size_t closePos = haveOpen
+        ? std::string_view(m_buffer).substr(0, openPos + sectionClose.size() - 1).find(sectionClose)
+        : m_buffer.find(sectionClose);
     bool haveClose = closePos != std::string::npos;
 
     if (haveClose && (!haveOpen || closePos < openPos)) {
