@@ -19,6 +19,8 @@ FrameData &Renderer::FrameBuffer() { return m_impl->frameData; }
 
 bool Renderer::ApplyFrame(const FrameData &fd) { return m_impl->ApplyFrame(fd); }
 
+void Renderer::MarkFrameDirty() { m_impl->frameDataDirty = true; }
+
 bool Renderer::Frame() { return ApplyFrame(FrameBuffer()); }
 
 void Renderer::SetEdgeWidthPixels(float width) { m_impl->edgeWidthPx = width; }

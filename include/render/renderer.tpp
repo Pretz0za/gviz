@@ -11,6 +11,7 @@ template <GraphLike G> bool Renderer::Frame(DecoratedGraph<G> &dg) {
   FrameData &fd = FrameBuffer();
   RenderQuerySystem<G> query(dg);
   query.ExtractFrameData(Is3D(), fd);
+  MarkFrameDirty();
 #ifdef GVIZ_DEBUG_CHARTS
   SyncChartRecorder(dg.template GetResource<ChartRecorderResource>());
 #endif

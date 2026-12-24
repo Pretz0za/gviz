@@ -42,8 +42,16 @@ void Renderer::Impl::FrameCameraIfNeeded(const FrameData &fd) {
   if (!camera.lockToFit && camera.initialized)
     return;
 
+  float prevTarget[3];
+  std::copy(camera.target, camera.target + 3, prevTarget);
+  float prevDistance = camera.distance;
   FitToBBox(camera, fd.bboxMin, fd.bboxMax);
   camera.initialized = true;
+  if (!viewDirty && (camera.target[0] != prevTarget[0] ||
+                     camera.target[1] != prevTarget[1] ||
+                     camera.target[2] != prevTarget[2] ||
+                     camera.distance != prevDistance))
+    viewDirty = true;
 }
 
 void Renderer::Impl::FitToBounds() {
@@ -51,6 +59,7 @@ void Renderer::Impl::FitToBounds() {
     return;
   FitToBBox(camera, frameData.bboxMin, frameData.bboxMax);
   camera.initialized = true;
+  viewDirty = true;
 }
 
 void Renderer::Impl::FitToBounds(float minX, float minY, float maxX,
@@ -59,6 +68,7 @@ void Renderer::Impl::FitToBounds(float minX, float minY, float maxX,
   float bboxMax[3] = {maxX, maxY, 0.0f};
   FitToBBox(camera, bboxMin, bboxMax);
   camera.initialized = true;
+  viewDirty = true;
 }
 
 void Renderer::Impl::ComputeViewProj(float outMat[16], uint32_t fbw,
@@ -125,9 +135,11 @@ void Renderer::Impl::OnCursorPos(GLFWwindow *window, double x, double y) {
 
   if (impl->orbitDragging && impl->camera.is3D) {
     impl->camera.Orbit(dx * kOrbitSensitivity, -dy * kOrbitSensitivity);
+    impl->viewDirty = true;
   } else if (impl->panDragging ||
             (impl->orbitDragging && !impl->camera.is3D)) {
     impl->camera.Pan(dx, dy, static_cast<float>(fbh));
+    impl->viewDirty = true;
   }
 }
 
@@ -136,6 +148,7 @@ void Renderer::Impl::OnScroll(GLFWwindow *window, double, double yoffset) {
   if (!impl)
     return;
   impl->camera.Zoom(static_cast<float>(yoffset));
+  impl->viewDirty = true;
 }
 
 void Renderer::Impl::OnKey(GLFWwindow *window, int key, int, int action, int) {
