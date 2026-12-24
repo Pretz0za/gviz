@@ -79,6 +79,9 @@ if(GVIZ_DEBUG_CHARTS)
     target_compile_definitions(gviz PUBLIC GVIZ_DEBUG_CHARTS)
 endif()
 
+add_executable(openOrdBenchmark examples/openOrdBenchmark.cpp)
+target_link_libraries(openOrdBenchmark PRIVATE gviz)
+
 option(GVIZ_BUILD_RENDER "Build the WebGPU/GLFW graph renderer + demo" OFF)
 
 if(GVIZ_BUILD_RENDER)
