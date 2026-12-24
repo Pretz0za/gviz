@@ -1,6 +1,7 @@
 #pragma once
 
 #include "concept/graphLike.hpp"
+#include "concurrency/thread_pool.hpp"
 #include "config/configuration.hpp"
 #include "graph/decorated_graph.hpp"
 #include "graph/undirected_view.hpp"
@@ -43,12 +44,32 @@ public:
 
   Configuration *Config() { return m_config; }
 
-  void UpdateNode(DenseNodeID v, const AnnealingPhase &phase, double maxPairwiseDistance);
+  // snapshot, if non-null, is a flat (dimension-wide per node) read-only
+  // buffer of every node's position as of the start of the current
+  // iteration; when supplied, neighbor (and own) positions are read from it
+  // instead of the live pool, so this call never reads a position another
+  // worker has written this round -- see the call site in
+  // OpenOrdLayoutAlgorithm::Tick() for why that distinction exists. The
+  // write of this node's own result always targets the live pool.
+  //
+  // iterationIndex is only used alongside snapshot: the random-jump draw is
+  // reseeded per call from (randomSeed, v, iterationIndex) rather than
+  // advancing the single shared m_rng below, since multiple workers may
+  // call this concurrently for different v and a shared generator would be
+  // a data race. Keying the seed off known inputs instead of e.g. an
+  // atomically-claimed counter keeps the result reproducible for a given
+  // config regardless of thread count or scheduling.
+  void UpdateNode(DenseNodeID v, const AnnealingPhase &phase, double maxPairwiseDistance,
+                  const double *snapshot = nullptr, uint32_t iterationIndex = 0);
 
   // Bounding-box diagonal across current positions, used as a cheap O(n)
   // stand-in for the true O(n^2) greatest pairwise distance the paper's
-  // edge-cutting threshold is defined against (section 3.1).
-  double MaxPairwiseDistance() const;
+  // edge-cutting threshold is defined against (section 3.1). When pool is
+  // non-null, the O(n) reduction runs across the pool: each worker computes
+  // a local min/max over its assigned node range, then the results are
+  // combined -- the only shared state is the final combine, after every
+  // worker has finished.
+  double MaxPairwiseDistance(ThreadPool *pool = nullptr) const;
 
 private:
   struct NeighborInfo {
@@ -59,7 +80,7 @@ private:
 
   double energy(const double *candidate, const std::vector<NeighborInfo> &active,
                const AnnealingPhase &phase) const;
-  void randomJump(const double *origin, double temperature, double *out);
+  void randomJump(const double *origin, double temperature, double *out, std::mt19937 &rng);
 
   Configuration *m_config;
   View *m_view;
@@ -67,6 +88,9 @@ private:
   DenseComponentPool<PositionComponent> *m_positions;
   DistanceCalculationSystem<View> m_distanceCalc;
   uint8_t m_dimension;
+  // Only touched when snapshot is null (the serial path, preserved
+  // byte-for-byte). The parallel path never reads or writes this -- see
+  // UpdateNode's doc comment above.
   std::mt19937 m_rng;
 };
 

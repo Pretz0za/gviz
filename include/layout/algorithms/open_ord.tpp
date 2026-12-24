@@ -16,7 +16,9 @@ template <GraphLike G>
 OpenOrdLayoutAlgorithm<G>::OpenOrdLayoutAlgorithm(G &graph,
                                                   Configuration *config)
     : m_config(RequireConfiguration(config)), m_dimension(m_config->dimension),
-      m_graph(&graph) {}
+      m_graph(&graph),
+      m_pool(m_config->threadCount == 0 ? ThreadPool::DefaultThreadCount()
+                                        : m_config->threadCount) {}
 
 template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::RunCoarsening() {
   m_levels.clear();
@@ -83,14 +85,7 @@ std::vector<double> OpenOrdLayoutAlgorithm<G>::runClusteringLayout(Graph &g) {
   state.Schedule().Begin(maxCutPhases, m_config->coarseningIterations);
 
   while (!state.Schedule().Done()) {
-    const AnnealingPhase &phase = state.Schedule().Current();
-    if (phase.densityGridEnabled)
-      state.Density()->Rebuild();
-
-    double maxDist = state.Physics()->MaxPairwiseDistance();
-    for (uint32_t i = 0; i < positions.Size(); i++)
-      state.Physics()->UpdateNode(DenseNodeID{i}, phase, maxDist);
-
+    parallelTick(state, state.Schedule().Current());
     state.Schedule().Tick();
   }
 
@@ -238,16 +233,37 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::Tick() {
   if (m_state->Schedule().Done())
     return;
 
-  const AnnealingPhase &phase = m_state->Schedule().Current();
-  if (phase.densityGridEnabled)
-    m_state->Density()->Rebuild();
-
-  double maxDist = m_state->Physics()->MaxPairwiseDistance();
-  auto &positions = m_state->Positions()->Data();
-  for (uint32_t i = 0; i < positions.Size(); i++)
-    m_state->Physics()->UpdateNode(DenseNodeID{i}, phase, maxDist);
+  parallelTick(*m_state, m_state->Schedule().Current());
 
   m_state->Schedule().Tick();
+}
+
+template <GraphLike G>
+void OpenOrdLayoutAlgorithm<G>::parallelTick(OpenOrdLevelState<Graph> &state,
+                                             const AnnealingPhase &phase) {
+  if (phase.densityGridEnabled)
+    state.Density()->Rebuild(&m_pool);
+
+  double maxDist = state.Physics()->MaxPairwiseDistance(&m_pool);
+
+  auto &positions = state.Positions()->Data();
+  size_t n = positions.Size();
+
+  // Freeze every node's position before any of this round's updates run,
+  // so each worker reads every *other* node (and its own starting point)
+  // from this read-only snapshot rather than the live buffer -- the
+  // paper's Jacobi-style parallel update (section 3.2), not the serial
+  // version's Gauss-Seidel one, where a later node could see an earlier
+  // node's already-updated position from the same round.
+  std::vector<double> snapshot(n * m_dimension);
+  for (size_t i = 0; i < n; i++)
+    Copy(positions[i].pos, &snapshot[i * m_dimension], m_dimension);
+
+  uint32_t iterationIndex = state.Schedule().IterationsElapsed();
+  m_pool.ParallelFor(n, [&](size_t i) {
+    state.Physics()->UpdateNode(DenseNodeID{static_cast<uint32_t>(i)}, phase,
+                                maxDist, snapshot.data(), iterationIndex);
+  });
 }
 
 template <GraphLike G> bool OpenOrdLayoutAlgorithm<G>::LevelDone() const {

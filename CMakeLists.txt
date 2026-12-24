@@ -43,6 +43,13 @@ if(GVIZ_CXX_HAS_MARCH_NATIVE)
 endif()
 # --- end Release-only perf flags ---
 
+option(ENABLE_TSAN "Enable ThreadSanitizer" OFF)
+
+if(ENABLE_TSAN)
+    add_compile_options(-fsanitize=thread -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=thread)
+endif()
+
 option(GVIZ_DEBUG_CHARTS "Enable ChartRecorder instrumentation of component pools" OFF)
 
 # gviz (and everything it statically links, e.g. `planar` below) builds as a
@@ -82,6 +89,8 @@ add_library(gviz ${GVIZ_LIB_TYPE}
 
 	src/ds/bfs_scratch.cpp
 
+	src/concurrency/thread_pool.cpp
+
 	src/layout/placement/helpers.cpp
 	src/graph/decorations/boyer_myrvold.cpp
 )
@@ -105,6 +114,10 @@ target_link_libraries(gviz
     planar
     pugixml
 )
+
+# ThreadPool (include/concurrency/, src/concurrency/) needs std::thread.
+find_package(Threads REQUIRED)
+target_link_libraries(gviz PRIVATE Threads::Threads)
 
 if(GVIZ_DEBUG_CHARTS)
     target_compile_definitions(gviz PUBLIC GVIZ_DEBUG_CHARTS)

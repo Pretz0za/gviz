@@ -16,10 +16,11 @@ DensityGridSystem<G>::DensityGridSystem(DecoratedGraph<G> &dg, Configuration *co
     throw MissingResourceException<PositionComponent>();
 }
 
-template <GraphLike G> void DensityGridSystem<G>::Rebuild() {
+template <GraphLike G> void DensityGridSystem<G>::Rebuild(ThreadPool *pool) {
   m_resolution = std::max<uint32_t>(1, m_config->resolution);
 
   auto &data = m_positions->Data();
+  size_t n = data.Size();
   double minX = std::numeric_limits<double>::infinity(), maxX = -minX;
   double minY = std::numeric_limits<double>::infinity(), maxY = -minY;
   for (auto &p : data) {
@@ -28,7 +29,7 @@ template <GraphLike G> void DensityGridSystem<G>::Rebuild() {
     minY = std::fmin(minY, p.pos[1]);
     maxY = std::fmax(maxY, p.pos[1]);
   }
-  if (data.Size() == 0)
+  if (n == 0)
     minX = maxX = minY = maxY = 0.0;
 
   // Cell size adapts to the live extent (so the grid stays fine-grained
@@ -46,9 +47,29 @@ template <GraphLike G> void DensityGridSystem<G>::Rebuild() {
   m_minX = (minX + maxX) / 2.0 - spanX / 2.0;
   m_minY = (minY + maxY) / 2.0 - spanY / 2.0;
 
-  m_counts.assign(static_cast<size_t>(m_resolution) * m_resolution, 0u);
-  for (auto &p : data)
-    m_counts[cellIndex(p.pos[0], p.pos[1])]++;
+  size_t cellCount = static_cast<size_t>(m_resolution) * m_resolution;
+  m_counts.assign(cellCount, 0u);
+
+  if (pool == nullptr || pool->ThreadCount() <= 1 || n < 2 * pool->ThreadCount()) {
+    for (auto &p : data)
+      m_counts[cellIndex(p.pos[0], p.pos[1])]++;
+    return;
+  }
+
+  size_t workerCount = pool->ThreadCount();
+  std::vector<std::vector<uint32_t>> local(workerCount, std::vector<uint32_t>(cellCount, 0u));
+  size_t chunk = (n + workerCount - 1) / workerCount;
+  pool->ParallelFor(workerCount, [&](size_t w) {
+    size_t begin = w * chunk;
+    size_t end = std::min(n, begin + chunk);
+    std::vector<uint32_t> &histogram = local[w];
+    for (size_t i = begin; i < end; i++)
+      histogram[cellIndex(data[i].pos[0], data[i].pos[1])]++;
+  });
+
+  for (const std::vector<uint32_t> &histogram : local)
+    for (size_t c = 0; c < cellCount; c++)
+      m_counts[c] += histogram[c];
 }
 
 template <GraphLike G>
