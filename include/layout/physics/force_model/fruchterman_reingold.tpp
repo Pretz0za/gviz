@@ -11,8 +11,8 @@ template <GraphLike G>
 VanillaFruchtermanReingold<G>::VanillaFruchtermanReingold(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)), m_dimension(dg.dimension),
       m_distanceCalc(dg),
-      m_positions(dg.nodeSpace.template GetPool<PositionComponent>()),
-      m_physics(dg.nodeSpace.template GetPool<PhysicsComponent>()) {}
+      m_positions(dg.template GetNodePool<PositionComponent>()),
+      m_physics(dg.template GetNodePool<PhysicsComponent>()) {}
 
 template <GraphLike G>
 void VanillaFruchtermanReingold<G>::AttractiveTick(DenseNodeID v,
@@ -59,7 +59,7 @@ void VanillaFruchtermanReingold<G>::RepulsiveTick(DenseNodeID v, const double *u
 template <GraphLike G>
 GRIPFruchtermanReingold<G>::GRIPFruchtermanReingold(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)),
-      m_physics(dg.nodeSpace.template GetPool<PhysicsComponent>()),
+      m_physics(dg.template GetNodePool<PhysicsComponent>()),
       m_distanceCalc(dg), m_dimension(dg.dimension) {}
 
 template <GraphLike G>

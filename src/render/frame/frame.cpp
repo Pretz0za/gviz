@@ -72,20 +72,11 @@ bool Renderer::Impl::ApplyFrame(const FrameData &fd) {
   size_t bezierControlPointsBytes =
       std::max<size_t>(fd.bezierControlPoints.size() * sizeof(float), 1);
 
-  // Straight edges without their own HalfWidthComponent fall back to the
-  // uniform pixel width; bezier and straight edges are mutually exclusive
-  // within a frame, so this only runs when there are no curves to draw.
-  std::vector<float> straightHalfWidths;
-  const std::vector<float> *halfWidthsToUpload = &fd.halfWidths;
-  if (fd.bezierControlPoints.empty() && !fd.edges.empty()) {
-    straightHalfWidths.resize(fd.edges.size() / 2);
-    for (size_t i = 0; i < straightHalfWidths.size(); i++)
-      straightHalfWidths[i] =
-          fd.halfWidths[i] > 0.0f ? fd.halfWidths[i] : edgeWidthPx;
-    halfWidthsToUpload = &straightHalfWidths;
-  }
+  // Straight edges without their own HalfWidthComponent upload as 0.0f; the
+  // edge shader substitutes G.edgeWidthPx for them at draw time, so no
+  // per-edge CPU fixup pass is needed here.
   size_t halfWidthsBytes =
-      std::max<size_t>(halfWidthsToUpload->size() * sizeof(float), 1);
+      std::max<size_t>(fd.halfWidths.size() * sizeof(float), 1);
 
   size_t nodeRectHalfHeightsBytes =
       std::max<size_t>(fd.nodeRectHalfHeights.size() * sizeof(float), 1);
@@ -142,9 +133,9 @@ bool Renderer::Impl::ApplyFrame(const FrameData &fd) {
     wgpuQueueWriteBuffer(queue, bezierControlPointsBuf, 0,
                          fd.bezierControlPoints.data(),
                          fd.bezierControlPoints.size() * sizeof(float));
-  if (!halfWidthsToUpload->empty())
-    wgpuQueueWriteBuffer(queue, halfWidthsBuf, 0, halfWidthsToUpload->data(),
-                         halfWidthsToUpload->size() * sizeof(float));
+  if (!fd.halfWidths.empty())
+    wgpuQueueWriteBuffer(queue, halfWidthsBuf, 0, fd.halfWidths.data(),
+                         fd.halfWidths.size() * sizeof(float));
   if (!fd.nodeRectHalfHeights.empty())
     wgpuQueueWriteBuffer(queue, nodeRectHalfHeightsBuf, 0,
                          fd.nodeRectHalfHeights.data(),
@@ -161,6 +152,7 @@ bool Renderer::Impl::ApplyFrame(const FrameData &fd) {
   globals.viewport[0] = static_cast<float>(fbw);
   globals.viewport[1] = static_cast<float>(fbh);
   globals.worldPerPixel = camera.WorldPerPixel(static_cast<float>(fbh));
+  globals.edgeWidthPx = edgeWidthPx;
   camera.Basis(globals.cameraRight, globals.cameraUp);
   std::memcpy(globals.nodeColor, nodeColor, sizeof(globals.nodeColor));
   std::memcpy(globals.edgeColor, edgeColor, sizeof(globals.edgeColor));

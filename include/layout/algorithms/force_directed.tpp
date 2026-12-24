@@ -26,11 +26,11 @@ ForceDirectedLayoutAlgorithm<G, F>::ForceDirectedLayoutAlgorithm(G &graph, Confi
 
   // pools the force model, gravity system, randomizer, and heat control all
   // rely on
-  m_mass = m_dg.nodeSpace.template SetPool<MassComponent>();
+  m_mass = m_dg.template SetNodePool<MassComponent>();
   m_positions =
-      m_dg.nodeSpace.template SetPool<PositionComponent>(m_dimension);
-  m_dg.nodeSpace.template SetPool<PhysicsComponent>();
-  m_dg.nodeSpace.template SetPool<ForceAtlasHeatComponent>();
+      m_dg.template SetNodePool<PositionComponent>(m_dimension);
+  m_dg.template SetNodePool<PhysicsComponent>();
+  m_dg.template SetNodePool<ForceAtlasHeatComponent>();
 
   m_forceModel = std::make_unique<F>(m_dg, &m_config->forceModelConfig);
   m_gravity = std::make_unique<GravityForceSystem<G>>(m_dg, &m_config->gravityConfig);
@@ -38,8 +38,7 @@ ForceDirectedLayoutAlgorithm<G, F>::ForceDirectedLayoutAlgorithm(G &graph, Confi
   m_heat = std::make_unique<ForceAtlasHeat<G>>(m_dg, &m_config->heatConfig);
 
 #ifdef GVIZ_DEBUG_CHARTS
-  m_chart = m_dg.template SetResource<ChartRecorderResource>(m_dg.nodeSpace)
-                .recorder.get();
+  m_chart = m_dg.SetChartRecorder().recorder.get();
 #endif
 
   double boxExtent = 0.5 * std::sqrt(static_cast<double>(graph.Size())) *
@@ -106,9 +105,9 @@ void ForceDirectedLayoutAlgorithm<G, F>::Tick() {
   RebuildQuadTree();
   uint32_t size = m_graph->Size();
   DenseComponentPool<PhysicsComponent> *physics =
-      m_dg.nodeSpace.template GetPool<PhysicsComponent>();
+      m_dg.template GetNodePool<PhysicsComponent>();
   DenseComponentPool<PositionComponent> *positions =
-      m_dg.nodeSpace.template GetPool<PositionComponent>();
+      m_dg.template GetNodePool<PositionComponent>();
 
   for (uint32_t i = 0; i < size; i++) {
     ZeroOut(physics->Find(i)->disp, m_dimension);

@@ -68,8 +68,8 @@ TEST_CASE("RefinementSystem always produces internally-connected communities",
     Graph g = MakeDumbbell();
     DecoratedGraph<Graph> dg(g);
 
-    auto *community = dg.nodeSpace.SetPool<CommunityComponent>();
-    dg.nodeSpace.SetPool<NodeSizeComponent>();
+    auto *community = dg.SetNodePool<CommunityComponent>();
+    dg.SetNodePool<NodeSizeComponent>();
     for (uint32_t i = 0; i < 6; i++)
       community->Find(i)->community = CommunityID(0);
 
@@ -99,8 +99,8 @@ TEST_CASE("RefinementSystem never merges across a disconnected pair",
   // nodes 2 and 3 have no edges at all, but are labeled with the same
   // coarse community as 0/1.
   DecoratedGraph<Graph> dg(g);
-  auto *community = dg.nodeSpace.SetPool<CommunityComponent>();
-  dg.nodeSpace.SetPool<NodeSizeComponent>();
+  auto *community = dg.SetNodePool<CommunityComponent>();
+  dg.SetNodePool<NodeSizeComponent>();
   for (uint32_t i = 0; i < 4; i++)
     community->Find(i)->community = CommunityID(0);
 

@@ -34,9 +34,9 @@ int main(int argc, char **argv) {
   auto owned = LoadGexf(std::filesystem::path(path));
   DecoratedGraph<Graph> &dg = owned.decorated;
 
-  auto *communities = dg.nodeSpace.GetPool<CommunityComponent>();
+  auto *communities = dg.GetNodePool<CommunityComponent>();
   if (communities) {
-    auto *colors = dg.nodeSpace.SetPool<ColorComponent>();
+    auto *colors = dg.SetNodePool<ColorComponent>();
     std::unordered_map<uint32_t, uint32_t> communityIndex;
     for (uint32_t i = 0; i < colors->Size(); i++) {
       uint32_t id = communities->Find(i)->community.Raw();

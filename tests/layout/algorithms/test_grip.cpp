@@ -65,7 +65,7 @@ TEST_CASE("Walking TransitionState down to 0 places every node with finite "
 
   REQUIRE(guard < 100); // didn't loop forever
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   for (uint32_t i = 0; i < g.Size(); i++) {
     PositionComponent *p = positions->Find(i);
     REQUIRE(std::isfinite(p->pos[0]));
@@ -93,7 +93,7 @@ TEST_CASE("Tick after the full transition sequence runs without error and "
 
   REQUIRE_NOTHROW(alg.Tick());
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   for (uint32_t i = 0; i < g.Size(); i++) {
     PositionComponent *p = positions->Find(i);
     REQUIRE(std::isfinite(p->pos[0]));

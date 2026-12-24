@@ -9,11 +9,11 @@ template <GraphLike G>
 SankeyLayoutAlgorithm<G>::SankeyLayoutAlgorithm(G &graph, Configuration *config)
     : m_config(RequireConfiguration(config)), m_dg(graph), m_graph(&graph) {
   m_dg.dimension = 2;
-  m_info = m_dg.nodeSpace.template SetPool<SankeyNodeDecorator>();
-  m_curves = m_dg.edgeSpace.template SetPool<CubicBezierComponent>();
-  m_halfWidths = m_dg.edgeSpace.template SetPool<HalfWidthComponent>();
-  m_positions = m_dg.nodeSpace.template SetPool<PositionComponent>(2);
-  m_radii = m_dg.nodeSpace.template SetPool<RadiusComponent>(CONSTANT);
+  m_info = m_dg.template SetNodePool<SankeyNodeDecorator>();
+  m_curves = m_dg.template SetEdgePool<CubicBezierComponent>();
+  m_halfWidths = m_dg.template SetEdgePool<HalfWidthComponent>();
+  m_positions = m_dg.template SetNodePool<PositionComponent>(2);
+  m_radii = m_dg.template SetNodePool<RadiusComponent>(CONSTANT);
 }
 
 template <GraphLike G>

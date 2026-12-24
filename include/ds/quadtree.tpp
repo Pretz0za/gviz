@@ -182,7 +182,7 @@ QuadTree<T, S>::QueryRange(const AABB &range) const {
 namespace Helpers {
 template <GraphLike G> AABB GetBoundingBox(DecoratedGraph<G> *dg) {
   DenseComponentPool<PositionComponent> *pool =
-      dg->nodeSpace.template GetPool<PositionComponent>();
+      dg->template GetNodePool<PositionComponent>();
   if (!pool) {
     return {{0, 0}, std::numeric_limits<double>::infinity()};
   }

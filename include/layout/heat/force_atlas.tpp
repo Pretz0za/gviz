@@ -14,7 +14,7 @@ constexpr double kForceAtlasEpsilon = 1e-7;
 template <GraphLike G>
 ForceAtlasHeat<G>::ForceAtlasHeat(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)),
-      m_heatPool(dg.nodeSpace.template GetPool<ForceAtlasHeatComponent>()),
+      m_heatPool(dg.template GetNodePool<ForceAtlasHeatComponent>()),
       m_dimension(dg.dimension) {}
 
 template <GraphLike G> void ForceAtlasHeat<G>::BeginTick() {

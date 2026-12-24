@@ -112,7 +112,7 @@ int main() {
 
   DecoratedGraph<Graph> &dg = layout.Decorated();
 
-  auto *edgeColors = dg.edgeSpace.SetPool<ColorComponent>();
+  auto *edgeColors = dg.SetEdgePool<ColorComponent>();
   for (EdgeID eid : g.Edges())
     edgeColors->Find(g.MapToDense(eid).Raw())->color =
         PackColor(0.3f, 0.55f, 0.85f, 0.65f);

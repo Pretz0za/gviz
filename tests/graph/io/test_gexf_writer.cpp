@@ -38,13 +38,13 @@ TEST_CASE("GexfWriter writes node viz components", "[graph][io][gexf]") {
   DecoratedGraph<Graph> dg(g);
   dg.dimension = 3;
 
-  auto *colors = dg.nodeSpace.SetPool<ColorComponent>();
+  auto *colors = dg.SetNodePool<ColorComponent>();
   colors->Find(0)->color = (10u << 24) | (20u << 16) | (30u << 8) | 128u;
 
-  auto *radii = dg.nodeSpace.SetPool<RadiusComponent>(MANUAL);
+  auto *radii = dg.SetNodePool<RadiusComponent>(MANUAL);
   radii->Find(0)->radius = 4.5;
 
-  auto *positions = dg.nodeSpace.SetPool<PositionComponent>(3);
+  auto *positions = dg.SetNodePool<PositionComponent>(3);
   positions->Find(0)->pos[0] = 1.0;
   positions->Find(0)->pos[1] = 2.0;
   positions->Find(0)->pos[2] = 3.0;
@@ -81,10 +81,10 @@ TEST_CASE("GexfWriter writes edge viz components", "[graph][io][gexf]") {
   g.AddEdge(a, b);
   DecoratedGraph<Graph> dg(g);
 
-  auto *colors = dg.edgeSpace.SetPool<ColorComponent>();
+  auto *colors = dg.SetEdgePool<ColorComponent>();
   colors->Find(0)->color = (1u << 24) | (2u << 16) | (3u << 8) | 255u;
 
-  auto *halfWidths = dg.edgeSpace.SetPool<HalfWidthComponent>();
+  auto *halfWidths = dg.SetEdgePool<HalfWidthComponent>();
   halfWidths->Find(0)->halfWidth = 2.0;
 
   GexfWriter writer(g);

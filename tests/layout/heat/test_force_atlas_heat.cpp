@@ -14,7 +14,7 @@
 namespace {
 DenseComponentPool<ForceAtlasHeatComponent> *
 WithForceAtlasHeat(DecoratedGraph<Graph> &dg) {
-  return dg.nodeSpace.SetPool<ForceAtlasHeatComponent>();
+  return dg.SetNodePool<ForceAtlasHeatComponent>();
 }
 } // namespace
 

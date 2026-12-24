@@ -24,11 +24,11 @@ TEST_CASE("Construction registers the position/velocity/physics/mass/spring "
   SpringLayoutAlgorithm<Graph>::Configuration algConfig;
   SpringLayoutAlgorithm<Graph> alg(g, &algConfig);
 
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<PositionComponent>() != nullptr);
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<VelocityComponent>() != nullptr);
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<PhysicsComponent>() != nullptr);
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<MassComponent>() != nullptr);
-  REQUIRE(alg.Decorated().edgeSpace.GetPool<SpringComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<PositionComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<VelocityComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<PhysicsComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<MassComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetEdgePool<SpringComponent>() != nullptr);
   REQUIRE(alg.Decorated().HasResource<FixedNodesResource>());
 }
 
@@ -60,7 +60,7 @@ TEST_CASE("A stretched spring pulls its two free endpoints toward the rest lengt
   for (int i = 0; i < 400; i++)
     alg.Tick();
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   double finalDist =
       std::abs(positions->Find(1)->pos[0] - positions->Find(0)->pos[0]);
 
@@ -87,7 +87,7 @@ TEST_CASE("A compressed spring pushes its two free endpoints apart toward the "
   for (int i = 0; i < 400; i++)
     alg.Tick();
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   double finalDist =
       std::abs(positions->Find(1)->pos[0] - positions->Find(0)->pos[0]);
 
@@ -117,7 +117,7 @@ TEST_CASE("A fixed vertex never moves no matter the spring force on it, "
   for (int i = 0; i < 100; i++)
     alg.Tick();
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   REQUIRE(positions->Find(0)->pos[0] == Catch::Approx(0.0));
   REQUIRE(positions->Find(0)->pos[1] == Catch::Approx(0.0));
   REQUIRE(positions->Find(1)->pos[0] < 5.0);
@@ -142,7 +142,7 @@ TEST_CASE("Unfix lets a previously fixed vertex move again",
   for (int i = 0; i < 20; i++)
     alg.Tick();
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   REQUIRE(positions->Find(0)->pos[0] == Catch::Approx(0.0));
 
   alg.Unfix(NodeID(0));
@@ -170,7 +170,7 @@ TEST_CASE("SetPosition both teleports a vertex and clears its carried velocity",
   SetPos(alg, NodeID(0), 0.0, 0.0);
   SetPos(alg, NodeID(1), 5.0, 0.0);
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
 
   double prev = positions->Find(1)->pos[0];
   for (int i = 0; i < 20; i++)

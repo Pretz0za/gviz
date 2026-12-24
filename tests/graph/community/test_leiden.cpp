@@ -37,7 +37,7 @@ Graph MakeLesMiserables() {
 }
 
 std::vector<uint32_t> ReadCommunities(DecoratedGraph<UndirectedView<Graph>> &dg) {
-  auto *pool = dg.nodeSpace.GetPool<CommunityComponent>();
+  auto *pool = dg.GetNodePool<CommunityComponent>();
   std::vector<uint32_t> out(pool->Size());
   for (uint32_t i = 0; i < out.size(); i++)
     out[i] = pool->Find(i)->community.Raw();

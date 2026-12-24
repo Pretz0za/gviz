@@ -15,11 +15,11 @@ SpringLayoutAlgorithm<G>::SpringLayoutAlgorithm(G &graph, Configuration *config)
   m_dg.dimension = m_dimension;
 
   m_positions =
-      m_dg.nodeSpace.template SetPool<PositionComponent>(m_dimension);
-  m_velocity = m_dg.nodeSpace.template SetPool<VelocityComponent>();
-  m_physics = m_dg.nodeSpace.template SetPool<PhysicsComponent>();
-  m_mass = m_dg.nodeSpace.template SetPool<MassComponent>();
-  m_springs = m_dg.edgeSpace.template SetPool<SpringComponent>();
+      m_dg.template SetNodePool<PositionComponent>(m_dimension);
+  m_velocity = m_dg.template SetNodePool<VelocityComponent>();
+  m_physics = m_dg.template SetNodePool<PhysicsComponent>();
+  m_mass = m_dg.template SetNodePool<MassComponent>();
+  m_springs = m_dg.template SetEdgePool<SpringComponent>();
 
   for (SpringComponent &spring : m_springs->Data()) {
     spring.stiffness = m_config->stiffness;

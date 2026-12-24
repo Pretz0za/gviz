@@ -11,8 +11,8 @@ template <GraphLike G>
 LinLog<G>::LinLog(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)), m_dimension(dg.dimension),
       m_distanceCalc(dg), m_graph(dg.graph),
-      m_positions(dg.nodeSpace.template GetPool<PositionComponent>()),
-      m_physics(dg.nodeSpace.template GetPool<PhysicsComponent>()) {}
+      m_positions(dg.template GetNodePool<PositionComponent>()),
+      m_physics(dg.template GetNodePool<PhysicsComponent>()) {}
 
 template <GraphLike G> double LinLog<G>::VertexMass(DenseNodeID v) const {
   return 1.0 + static_cast<double>(m_graph->Degree(m_graph->MapToSparse(v)));

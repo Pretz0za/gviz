@@ -24,7 +24,7 @@ public:
                     typename OpenOrdPhysicsSystem<GT>::Configuration *physicsConfig)
       : m_view(&graph), m_dg(m_view) {
     m_dg.dimension = dimension;
-    m_positions = m_dg.nodeSpace.template SetPool<PositionComponent>(dimension);
+    m_positions = m_dg.template SetNodePool<PositionComponent>(dimension);
     m_density = std::make_unique<DensityGridSystem<View>>(m_dg, densityConfig);
     m_physics = std::make_unique<OpenOrdPhysicsSystem<GT>>(m_dg, m_density.get(), physicsConfig);
   }

@@ -17,7 +17,9 @@ struct GlobalsUBO {
   float viewport[2];
   float worldPerPixel; // world-space size of one screen pixel; used to keep
                        // node antialiasing ~1px wide regardless of zoom
-  float _padV;         // WGSL aligns the next vec4f to 16 bytes
+  float edgeWidthPx;   // fallback half-width for straight edges with no
+                       // HalfWidthComponent (0 in the storage buffer);
+                       // also fills the pad WGSL needs before the next vec4f
   float nodeColor[4];
   float edgeColor[4];
   float cameraRight[3]; // billboard basis nodes are expanded along, in world

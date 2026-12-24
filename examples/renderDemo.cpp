@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
   LeidenCommunityDetector<Graph> leiden(g, &leidenConfig);
   leiden.Run();
 
-  auto *communities = leiden.Decorated().nodeSpace.GetPool<CommunityComponent>();
+  auto *communities = leiden.Decorated().GetNodePool<CommunityComponent>();
 
   std::unordered_map<uint32_t, uint32_t> communityIndex;
   for (uint32_t i = 0; i < communities->Size(); i++) {
@@ -126,14 +126,14 @@ int main(int argc, char **argv) {
   // so skip decorating until the level that matches communities' size, i.e.
   // the finest/original level, which is what Done() ends on anyway.
   auto applyDecorations = [&](auto &levelDg) {
-    auto *colors = levelDg.nodeSpace.template SetPool<ColorComponent>();
+    auto *colors = levelDg.template SetNodePool<ColorComponent>();
     if (colors->Size() != communities->Size())
       return;
     for (uint32_t i = 0; i < colors->Size(); i++) {
       uint32_t id = communities->Find(i)->community.Raw();
       colors->Find(i)->color = CommunityColor(communityIndex[id]);
     }
-    auto *radii = levelDg.nodeSpace.template SetPool<RadiusComponent>(MANUAL);
+    auto *radii = levelDg.template SetNodePool<RadiusComponent>(MANUAL);
     for (uint32_t i = 0; i < radii->Size(); i++)
       radii->Find(i)->radius = 10.0;
   };
@@ -148,9 +148,9 @@ int main(int argc, char **argv) {
       layout.Tick();
     }
   }
-  RescaleToCanvas(layout.Decorated().nodeSpace.GetPool<PositionComponent>(), 900.0);
+  RescaleToCanvas(layout.Decorated().GetNodePool<PositionComponent>(), 900.0);
 
-  auto *finalCommunities = layout.Decorated().nodeSpace.SetPool<CommunityComponent>();
+  auto *finalCommunities = layout.Decorated().SetNodePool<CommunityComponent>();
   for (uint32_t i = 0; i < finalCommunities->Size(); i++)
     finalCommunities->Find(i)->community = communities->Find(i)->community;
 
@@ -167,7 +167,7 @@ int main(int argc, char **argv) {
   Renderer renderer(1280, 720, "gviz renderDemo", layout.Decorated());
   renderer.SetEdgeColor(0.5f, 0.5f, 0.5f, 0.35f);
 
-  auto *positions = layout.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = layout.Decorated().GetNodePool<PositionComponent>();
   double centerX = 0.0, centerY = 0.0;
   for (const auto &p : positions->Data()) {
     centerX += p.pos[0];

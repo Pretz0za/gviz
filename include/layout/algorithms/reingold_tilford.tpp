@@ -16,17 +16,17 @@ ReingoldTilfordLayoutAlgorithm<G>::ReingoldTilfordLayoutAlgorithm(
     : m_dg(graph), m_view(m_dg, root), m_config(config),
       m_visible(
           &m_dg.template SetResource<VisibleNodesResource>(graph.Size(), 0)),
-      m_positions(m_dg.nodeSpace.template SetPool<PositionComponent>(
+      m_positions(m_dg.template SetNodePool<PositionComponent>(
           config->dimension)),
-      m_radii(m_dg.nodeSpace.template SetPool<RadiusComponent>(
+      m_radii(m_dg.template SetNodePool<RadiusComponent>(
           RadiusFunction::CONSTANT)),
-      m_colors(m_dg.nodeSpace.template SetPool<ColorComponent>()),
+      m_colors(m_dg.template SetNodePool<ColorComponent>()),
       m_placedRoots{}, m_stack{}, m_depthStack{},
-      m_rtDecorators(m_dg.nodeSpace.template SetPool<RTNodeDecorator>()),
+      m_rtDecorators(m_dg.template SetNodePool<RTNodeDecorator>()),
       m_stateMachine{States::Initial} {
   m_animation.Init(m_dg);
-  m_animFrom = m_dg.nodeSpace.template GetPool<AnimationFromPositionComponent>();
-  m_animTo = m_dg.nodeSpace.template GetPool<AnimationToPositionComponent>();
+  m_animFrom = m_dg.template GetNodePool<AnimationFromPositionComponent>();
+  m_animTo = m_dg.template GetNodePool<AnimationToPositionComponent>();
   m_radii->SetConstantRadius(config->radius);
 
   m_stateMachine.AddTransition(States::Initial, States::Terminal);

@@ -14,7 +14,8 @@ EntityID IndexSpace::Create(EntityID sparseID) {
     pool->OnAdd();
   m_mapToSparse.resize(m_size);
   m_mapToSparse.back() = sparseID;
-  m_mapToDense[sparseID] = id;
+  if (sparseID != id)
+    m_mapToDense[sparseID] = id;
   return id;
 }
 

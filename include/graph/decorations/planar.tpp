@@ -35,7 +35,7 @@ template <GraphLike G> bool DecoratePlanar(DecoratedGraph<G> &graph) {
     return false;
   }
 
-  auto *rotation = graph.nodeSpace.template SetPool<PlanarRotationAdjacencyComponent>();
+  auto *rotation = graph.template SetNodePool<PlanarRotationAdjacencyComponent>();
 
   for (NodeID u : g.Nodes()) {
     DenseNodeID du = g.MapToDense(u);

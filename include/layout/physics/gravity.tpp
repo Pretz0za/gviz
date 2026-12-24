@@ -11,8 +11,8 @@
 template <GraphLike G>
 GravityForceSystem<G>::GravityForceSystem(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)), m_graph(dg.graph),
-      m_physics(dg.nodeSpace.template GetPool<PhysicsComponent>()),
-      m_positions(dg.nodeSpace.template GetPool<PositionComponent>()),
+      m_physics(dg.template GetNodePool<PhysicsComponent>()),
+      m_positions(dg.template GetNodePool<PositionComponent>()),
       m_dimension(dg.dimension) {}
 
 template <GraphLike G> void GravityForceSystem<G>::Tick() {

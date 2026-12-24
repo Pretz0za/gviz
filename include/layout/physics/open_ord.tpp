@@ -16,7 +16,7 @@ OpenOrdPhysicsSystem<G>::OpenOrdPhysicsSystem(DecoratedGraph<View> &dg,
                                               Configuration *config)
     : m_config(RequireConfiguration(config)), m_view(dg.graph),
       m_density(density),
-      m_positions(dg.nodeSpace.template GetPool<PositionComponent>()),
+      m_positions(dg.template GetNodePool<PositionComponent>()),
       m_dimension(dg.dimension), m_rng(m_config->randomSeed) {
   if (m_positions == nullptr)
     throw MissingResourceException<PositionComponent>();

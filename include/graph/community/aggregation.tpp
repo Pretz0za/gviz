@@ -12,8 +12,8 @@ template <GraphLike G> typename AggregationSystem<G>::Result AggregationSystem<G
   G &g = *m_dg->graph;
   uint32_t n = g.Size();
 
-  auto *community = m_dg->nodeSpace.template GetPool<CommunityComponent>();
-  auto *size = m_dg->nodeSpace.template GetPool<NodeSizeComponent>();
+  auto *community = m_dg->template GetNodePool<CommunityComponent>();
+  auto *size = m_dg->template GetNodePool<NodeSizeComponent>();
 
   std::unordered_map<uint32_t, uint32_t> labelToNewId;
   std::vector<DenseNodeID> nodeToAggregate(n);

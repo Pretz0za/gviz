@@ -19,10 +19,10 @@ TreeConvexLayoutAlgorithm<G>::TreeConvexLayoutAlgorithm(G &graph,
   uint8_t dimension = m_config->dimension;
   m_dg.dimension = dimension;
 
-  m_info = m_dg.nodeSpace.template SetPool<ConvexNodeDecorator>();
-  m_edgeInfo = m_dg.edgeSpace.template SetPool<ConvexEdgeDecorator>();
+  m_info = m_dg.template SetNodePool<ConvexNodeDecorator>();
+  m_edgeInfo = m_dg.template SetEdgePool<ConvexEdgeDecorator>();
   m_positions =
-      m_dg.nodeSpace.template SetPool<PositionComponent>(dimension);
+      m_dg.template SetNodePool<PositionComponent>(dimension);
   m_animation.Init(m_dg);
 
   bool isNewEdgeLengthMode =

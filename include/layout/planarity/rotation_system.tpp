@@ -9,7 +9,7 @@
 template <GraphLike G>
 PlanarRotationSystem<G>::PlanarRotationSystem(DecoratedGraph<G> &dg)
     : m_dg(&dg), m_graph(dg.graph),
-      m_rotation(dg.nodeSpace.template SetPool<PlanarRotationAdjacencyComponent>()) {}
+      m_rotation(dg.template SetNodePool<PlanarRotationAdjacencyComponent>()) {}
 
 template <GraphLike G> void PlanarRotationSystem<G>::Compute() {
   if (!Decorations::DecoratePlanar(*m_dg))

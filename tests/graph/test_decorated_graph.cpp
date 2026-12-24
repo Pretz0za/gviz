@@ -11,9 +11,11 @@ TEST_CASE("Init syncs node/edge spaces one-to-one with the graph",
 
   DecoratedGraph<Graph> dg(g);
   REQUIRE(dg.graph == &g);
-  REQUIRE(dg.nodeSpace.Size() == g.Size());
-  REQUIRE(dg.edgeSpace.Size() == g.EdgeCount());
+  REQUIRE(dg.SetNodePool<int>()->Size() == g.Size());
+  REQUIRE(dg.SetEdgePool<int>()->Size() == g.EdgeCount());
   REQUIRE(dg.dimension == 2);
+  REQUIRE(dg.MapToDense(a) == DenseNodeID{0});
+  REQUIRE(dg.MapToSparse(DenseNodeID{0}) == a);
 }
 
 TEST_CASE("Resources can be set, fetched, and queried for presence",

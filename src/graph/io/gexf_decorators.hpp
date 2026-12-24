@@ -40,9 +40,9 @@ template <> struct GexfNodeDecorator<ColorComponent> {
     pugi::xml_node viz = nodeXml.child("viz:color");
     if (!viz)
       return;
-    auto *pool = dg.nodeSpace.GetPool<ColorComponent>();
+    auto *pool = dg.GetNodePool<ColorComponent>();
     if (!pool)
-      pool = dg.nodeSpace.SetPool<ColorComponent>();
+      pool = dg.SetNodePool<ColorComponent>();
     pool->Find(id.Raw())->color = GexfParseVizColor(viz);
   }
 };
@@ -53,9 +53,9 @@ template <> struct GexfEdgeDecorator<ColorComponent> {
     pugi::xml_node viz = edgeXml.child("viz:color");
     if (!viz)
       return;
-    auto *pool = dg.edgeSpace.GetPool<ColorComponent>();
+    auto *pool = dg.GetEdgePool<ColorComponent>();
     if (!pool)
-      pool = dg.edgeSpace.SetPool<ColorComponent>();
+      pool = dg.SetEdgePool<ColorComponent>();
     pool->Find(id.Raw())->color = GexfParseVizColor(viz);
   }
 };
@@ -66,9 +66,9 @@ template <> struct GexfNodeDecorator<RadiusComponent> {
     pugi::xml_node viz = nodeXml.child("viz:size");
     if (!viz)
       return;
-    auto *pool = dg.nodeSpace.GetPool<RadiusComponent>();
+    auto *pool = dg.GetNodePool<RadiusComponent>();
     if (!pool)
-      pool = dg.nodeSpace.SetPool<RadiusComponent>();
+      pool = dg.SetNodePool<RadiusComponent>();
     pool->Find(id.Raw())->radius = viz.attribute("value").as_double(DEFAULT_RADIUS);
   }
 };
@@ -79,9 +79,9 @@ template <> struct GexfEdgeDecorator<HalfWidthComponent> {
     pugi::xml_node viz = edgeXml.child("viz:thickness");
     if (!viz)
       return;
-    auto *pool = dg.edgeSpace.GetPool<HalfWidthComponent>();
+    auto *pool = dg.GetEdgePool<HalfWidthComponent>();
     if (!pool)
-      pool = dg.edgeSpace.SetPool<HalfWidthComponent>();
+      pool = dg.SetEdgePool<HalfWidthComponent>();
     double thickness = viz.attribute("value").as_double(2.0 * DEFAULT_HALF_WIDTH);
     pool->Find(id.Raw())->halfWidth = thickness / 2.0;
   }
@@ -93,9 +93,9 @@ template <> struct GexfNodeDecorator<PositionComponent> {
     pugi::xml_node viz = nodeXml.child("viz:position");
     if (!viz)
       return;
-    auto *pool = dg.nodeSpace.GetPool<PositionComponent>();
+    auto *pool = dg.GetNodePool<PositionComponent>();
     if (!pool)
-      pool = dg.nodeSpace.SetPool<PositionComponent>(dg.dimension);
+      pool = dg.SetNodePool<PositionComponent>(dg.dimension);
     auto *pos = pool->Find(id.Raw());
     pos->pos[0] = viz.attribute("x").as_double(0.0);
     if (dg.dimension > 1)
@@ -111,9 +111,9 @@ template <> struct GexfNodeDecorator<CommunityComponent> {
     pugi::xml_node community = nodeXml.child("gviz:community");
     if (!community)
       return;
-    auto *pool = dg.nodeSpace.GetPool<CommunityComponent>();
+    auto *pool = dg.GetNodePool<CommunityComponent>();
     if (!pool)
-      pool = dg.nodeSpace.SetPool<CommunityComponent>();
+      pool = dg.SetNodePool<CommunityComponent>();
     pool->Find(id.Raw())->community =
         CommunityID(community.attribute("id").as_uint());
   }

@@ -31,7 +31,7 @@ template <GraphLike G> GexfWriter::GexfWriter(const G &g) {
 
 template <typename Component, GraphLike G>
 void GexfWriter::WriteNodeComponent(DecoratedGraph<G> &dg) {
-  auto *pool = dg.nodeSpace.template GetPool<Component>();
+  auto *pool = dg.template GetNodePool<Component>();
   if (!pool)
     return;
   for (auto &[dense, nodeXml] : m_nodeXml) {
@@ -44,7 +44,7 @@ void GexfWriter::WriteNodeComponent(DecoratedGraph<G> &dg) {
 
 template <typename Component, GraphLike G>
 void GexfWriter::WriteEdgeComponent(DecoratedGraph<G> &dg) {
-  auto *pool = dg.edgeSpace.template GetPool<Component>();
+  auto *pool = dg.template GetEdgePool<Component>();
   if (!pool)
     return;
   for (auto &[dense, edgeXml] : m_edgeXml) {

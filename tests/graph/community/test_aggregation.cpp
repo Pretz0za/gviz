@@ -32,8 +32,8 @@ struct FixedPartitionFixture {
   }
 
   FixedPartitionFixture() : graph(BuildGraph()), dg(graph) {
-    community = dg.nodeSpace.SetPool<CommunityComponent>();
-    dg.nodeSpace.SetPool<NodeSizeComponent>();
+    community = dg.SetNodePool<CommunityComponent>();
+    dg.SetNodePool<NodeSizeComponent>();
 
     community->Find(0)->community = CommunityID(100);
     community->Find(1)->community = CommunityID(100);
@@ -90,8 +90,8 @@ TEST_CASE("AggregationSystem produces no self-loop for a singleton community",
   graph.AddEdge(n0, n1, 5.0f);
 
   DecoratedGraph<Graph> dg(graph);
-  auto *community = dg.nodeSpace.SetPool<CommunityComponent>();
-  dg.nodeSpace.SetPool<NodeSizeComponent>();
+  auto *community = dg.SetNodePool<CommunityComponent>();
+  dg.SetNodePool<NodeSizeComponent>();
   community->Find(0)->community = CommunityID(0);
   community->Find(1)->community = CommunityID(1);
 

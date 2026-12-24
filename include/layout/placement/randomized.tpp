@@ -10,13 +10,13 @@ template <GraphLike G>
 PositionRandomized<G>::PositionRandomized(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)), m_rng{std::random_device{}()},
       m_dist{-1, 1}, m_dimension(dg.dimension),
-      m_positionPool{dg.nodeSpace.template GetPool<PositionComponent>()} {}
+      m_positionPool{dg.template GetNodePool<PositionComponent>()} {}
 
 template <GraphLike G>
 PositionRandomized<G>::PositionRandomized(DecoratedGraph<G> &dg, uint32_t seed, Configuration *config)
     : m_config(RequireConfiguration(config)), m_rng{seed}, m_dist{-1, 1},
       m_dimension(dg.dimension),
-      m_positionPool{dg.nodeSpace.template GetPool<PositionComponent>()} {}
+      m_positionPool{dg.template GetNodePool<PositionComponent>()} {}
 
 template <GraphLike G>
 void PositionRandomized<G>::SetSeed(uint32_t seed) {

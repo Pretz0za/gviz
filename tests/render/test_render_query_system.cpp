@@ -173,8 +173,8 @@ TEST_CASE("An edge with a CubicBezierComponent and HalfWidthComponent is "
   SetPosition(positions, 0, {0.0, 0.0});
   SetPosition(positions, 1, {10.0, 0.0});
 
-  auto *curves = dg.edgeSpace.SetPool<CubicBezierComponent>();
-  auto *halfWidths = dg.edgeSpace.SetPool<HalfWidthComponent>();
+  auto *curves = dg.SetEdgePool<CubicBezierComponent>();
+  auto *halfWidths = dg.SetEdgePool<HalfWidthComponent>();
   CubicBezierComponent *curve = curves->Find(g.MapToDense(e).Raw());
   curve->p0[0] = 0.0; curve->p0[1] = 0.0;
   curve->p1[0] = 3.0; curve->p1[1] = 0.0;
@@ -205,7 +205,7 @@ TEST_CASE("An edge with a CubicBezierComponent but no per-edge half-width "
   SetPosition(positions, 0, {0.0, 0.0});
   SetPosition(positions, 1, {10.0, 0.0});
 
-  auto *curves = dg.edgeSpace.SetPool<CubicBezierComponent>();
+  auto *curves = dg.SetEdgePool<CubicBezierComponent>();
   CubicBezierComponent *curve = curves->Find(g.MapToDense(e).Raw());
   curve->p0[0] = 0.0; curve->p0[1] = 0.0;
   curve->p1[0] = 3.0; curve->p1[1] = 0.0;
@@ -231,7 +231,7 @@ TEST_CASE("A straight edge's per-edge half-width is carried into FrameData "
   SetPosition(positions, 0, {0.0, 0.0});
   SetPosition(positions, 1, {10.0, 0.0});
 
-  auto *halfWidths = dg.edgeSpace.SetPool<HalfWidthComponent>();
+  auto *halfWidths = dg.SetEdgePool<HalfWidthComponent>();
   halfWidths->Find(g.MapToDense(e).Raw())->halfWidth = 4.0;
 
   FrameData fd;
@@ -257,8 +257,8 @@ TEST_CASE("Curved and straight edges coexist, and both contribute to the "
   SetPosition(positions, 2, {0.0, 0.0});
   SetPosition(positions, 3, {1.0, 1.0});
 
-  auto *curves = dg.edgeSpace.SetPool<CubicBezierComponent>();
-  auto *halfWidths = dg.edgeSpace.SetPool<HalfWidthComponent>();
+  auto *curves = dg.SetEdgePool<CubicBezierComponent>();
+  auto *halfWidths = dg.SetEdgePool<HalfWidthComponent>();
   CubicBezierComponent *curve = curves->Find(g.MapToDense(curvedEdge).Raw());
   curve->p0[0] = 0.0; curve->p0[1] = 0.0;
   curve->p1[0] = 3.0; curve->p1[1] = 50.0;
@@ -288,8 +288,8 @@ TEST_CASE("A node's rect half-height is derived from the thickness of its "
   SetPosition(positions, 1, {10.0, -5.0});
   SetPosition(positions, 2, {10.0, 5.0});
 
-  auto *curves = dg.edgeSpace.SetPool<CubicBezierComponent>();
-  auto *halfWidths = dg.edgeSpace.SetPool<HalfWidthComponent>();
+  auto *curves = dg.SetEdgePool<CubicBezierComponent>();
+  auto *halfWidths = dg.SetEdgePool<HalfWidthComponent>();
   for (EdgeID e : {e0, e1}) {
     CubicBezierComponent *curve = curves->Find(g.MapToDense(e).Raw());
     curve->p0[0] = 0.0; curve->p0[1] = 0.0;

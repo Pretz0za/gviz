@@ -16,7 +16,7 @@ namespace {
 double X(ReingoldTilfordLayoutAlgorithm<Graph> &alg, NodeID n) {
   DenseNodeID d = alg.Decorated().graph->MapToDense(n);
   return alg.Decorated()
-      .nodeSpace.template GetPool<PositionComponent>()
+      .template GetNodePool<PositionComponent>()
       ->Find(d.Raw())
       ->pos[0];
 }
@@ -24,7 +24,7 @@ double X(ReingoldTilfordLayoutAlgorithm<Graph> &alg, NodeID n) {
 double Y(ReingoldTilfordLayoutAlgorithm<Graph> &alg, NodeID n) {
   DenseNodeID d = alg.Decorated().graph->MapToDense(n);
   return alg.Decorated()
-      .nodeSpace.template GetPool<PositionComponent>()
+      .template GetNodePool<PositionComponent>()
       ->Find(d.Raw())
       ->pos[1];
 }

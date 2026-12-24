@@ -11,7 +11,7 @@
 template <GraphLike G>
 DensityGridSystem<G>::DensityGridSystem(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)),
-      m_positions(dg.nodeSpace.template GetPool<PositionComponent>()) {
+      m_positions(dg.template GetNodePool<PositionComponent>()) {
   if (m_positions == nullptr)
     throw MissingResourceException<PositionComponent>();
 }

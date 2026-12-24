@@ -34,3 +34,27 @@ bool DecoratedGraph<G>::HasResource() const {
   auto key = std::type_index(typeid(T));
   return m_resources.find(key) != m_resources.end();
 }
+
+template <GraphLike G>
+template <typename T>
+DenseComponentPool<T> *DecoratedGraph<G>::GetNodePool() const {
+  return m_nodeSpace.template GetPool<T>();
+}
+
+template <GraphLike G>
+template <typename T, typename... Args>
+DenseComponentPool<T> *DecoratedGraph<G>::SetNodePool(Args &&...args) {
+  return m_nodeSpace.template SetPool<T>(std::forward<Args>(args)...);
+}
+
+template <GraphLike G>
+template <typename T>
+DenseComponentPool<T> *DecoratedGraph<G>::GetEdgePool() const {
+  return m_edgeSpace.template GetPool<T>();
+}
+
+template <GraphLike G>
+template <typename T, typename... Args>
+DenseComponentPool<T> *DecoratedGraph<G>::SetEdgePool(Args &&...args) {
+  return m_edgeSpace.template SetPool<T>(std::forward<Args>(args)...);
+}

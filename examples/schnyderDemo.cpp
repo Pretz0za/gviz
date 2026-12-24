@@ -51,7 +51,7 @@ int main() {
   layout.Tick();
 
   auto &dg = layout.Decorated();
-  auto *radii = dg.nodeSpace.SetPool<RadiusComponent>(MANUAL);
+  auto *radii = dg.SetNodePool<RadiusComponent>(MANUAL);
   for (uint32_t i = 0; i < radii->Size(); i++)
     radii->Data()[i].radius = 8.0;
 

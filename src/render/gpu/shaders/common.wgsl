@@ -2,6 +2,7 @@ struct Globals {
   viewProj      : mat4x4f,
   viewport      : vec2f,
   worldPerPixel : f32,
+  edgeWidthPx   : f32,
   nodeColor     : vec4f,
   edgeColor     : vec4f,
   cameraRight   : vec3f,

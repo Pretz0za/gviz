@@ -12,11 +12,11 @@
 template <GraphLike G>
 DistanceCalculationSystem<G>::DistanceCalculationSystem(DecoratedGraph<G> &dg)
     : m_positionData(
-          (dg.nodeSpace.template GetPool<PositionComponent>())->Data()),
-      m_radius(dg.nodeSpace.template GetPool<RadiusComponent>()),
+          (dg.template GetNodePool<PositionComponent>())->Data()),
+      m_radius(dg.template GetNodePool<RadiusComponent>()),
       m_dimension(dg.dimension) {
   if (!m_radius) {
-    m_radius = dg.nodeSpace.template SetPool<RadiusComponent>();
+    m_radius = dg.template SetNodePool<RadiusComponent>();
   }
 }
 

@@ -32,7 +32,7 @@ public:
     if (!Decorations::DecorateTree(m_dg, root))
       return false;
     m_cert = m_dg.template GetResource<TreeCertificateResource>();
-    m_treeDecorators = m_dg.nodeSpace.template GetPool<TreeNodeDecorator>();
+    m_treeDecorators = m_dg.template GetNodePool<TreeNodeDecorator>();
     return true;
   }
 

@@ -12,7 +12,7 @@ SchnyderLayoutAlgorithm<G>::SchnyderLayoutAlgorithm(G &graph, Configuration *con
     : m_config(RequireConfiguration(config)), m_graph(&graph), m_dg(m_graph),
       m_rotation(m_dg) {
   m_dg.dimension = 2;
-  m_positions = m_dg.nodeSpace.template SetPool<PositionComponent>(2);
+  m_positions = m_dg.template SetNodePool<PositionComponent>(2);
 }
 
 template <GraphLike G> void SchnyderLayoutAlgorithm<G>::RebuildWood(NodeID s0, NodeID s1) {

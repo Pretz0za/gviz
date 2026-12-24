@@ -23,7 +23,7 @@ struct Fixture {
 
   explicit Fixture(Graph g) : graph(std::move(g)), view(&graph), dg(view) {
     dg.dimension = 2;
-    positions = dg.nodeSpace.SetPool<PositionComponent>(2);
+    positions = dg.SetNodePool<PositionComponent>(2);
   }
 };
 

@@ -25,11 +25,11 @@ GRIPLayoutAlgorithm<G>::GRIPLayoutAlgorithm(G &graph, Configuration *config)
   m_dg.template SetResource<BFSScratch>(graph.Size());
 
   // pools grip's systems use
-  m_dg.nodeSpace.template SetPool<PositionComponent>(m_dimension);
-  m_dg.nodeSpace.template SetPool<KNearestComponent>(
+  m_dg.template SetNodePool<PositionComponent>(m_dimension);
+  m_dg.template SetNodePool<KNearestComponent>(
       m_config->physicsConfig.refinementKNearest);
-  m_dg.nodeSpace.template SetPool<LocalHeatComponent>();
-  m_dg.nodeSpace.template SetPool<PhysicsComponent>(); // TODO: this should be
+  m_dg.template SetNodePool<LocalHeatComponent>();
+  m_dg.template SetNodePool<PhysicsComponent>(); // TODO: this should be
                                                        // m_dimension based
 
   // systems grip uses
@@ -39,8 +39,7 @@ GRIPLayoutAlgorithm<G>::GRIPLayoutAlgorithm(G &graph, Configuration *config)
       std::make_unique<GRIPPhysicsSystem<View>>(m_dg, &m_config->physicsConfig);
 
 #ifdef GVIZ_DEBUG_CHARTS
-  m_chart = m_dg.template SetResource<ChartRecorderResource>(m_dg.nodeSpace)
-                .recorder.get();
+  m_chart = m_dg.SetChartRecorder().recorder.get();
 #endif
 }
 
@@ -82,7 +81,7 @@ template <GraphLike G> void GRIPLayoutAlgorithm<G>::placeLayer() {
     RegularSimplexPoints(m_dimension, m_config->simplexExtent, simplex.data());
 
     DenseComponentPool<PositionComponent> *positions =
-        m_dg.nodeSpace.template GetPool<PositionComponent>();
+        m_dg.template GetNodePool<PositionComponent>();
 
     uint32_t count = filtration->m_borders[m_currLayer];
     std::vector<double> simplexPositions(count * m_dimension);

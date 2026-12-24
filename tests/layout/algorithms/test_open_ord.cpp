@@ -65,7 +65,7 @@ TEST_CASE("Full single-level run over Zachary's Karate Club produces finite posi
     alg.Tick();
   REQUIRE(alg.Done());
 
-  auto &positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>()->Data();
+  auto &positions = alg.Decorated().GetNodePool<PositionComponent>()->Data();
   REQUIRE(positions.Size() == test_helpers::kKarateClubNodeCount);
   for (const auto &p : positions) {
     REQUIRE(std::isfinite(p.pos[0]));
@@ -99,7 +99,7 @@ TEST_CASE("Multilevel run over Les Miserables coarsens, un-coarsens, and "
   REQUIRE(guard < 10000);
   REQUIRE(alg.Done());
 
-  auto &positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>()->Data();
+  auto &positions = alg.Decorated().GetNodePool<PositionComponent>()->Data();
   REQUIRE(positions.Size() == test_helpers::kLesMiserablesNodeCount);
   for (const auto &p : positions) {
     REQUIRE(std::isfinite(p.pos[0]));
@@ -149,7 +149,7 @@ TEST_CASE("Connected, weighted node pairs end up closer on average than "
   while (!alg.LevelDone())
     alg.Tick();
 
-  auto &positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>()->Data();
+  auto &positions = alg.Decorated().GetNodePool<PositionComponent>()->Data();
 
   double connectedTotal = 0.0;
   uint32_t connectedCount = 0;
@@ -221,7 +221,7 @@ TEST_CASE("Edge-cutting fraction visibly changes the resulting layout's spread",
     while (!alg.LevelDone())
       alg.Tick();
 
-    auto &positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>()->Data();
+    auto &positions = alg.Decorated().GetNodePool<PositionComponent>()->Data();
     std::vector<std::array<double, 2>> copy;
     copy.reserve(positions.Size());
     for (const auto &p : positions)

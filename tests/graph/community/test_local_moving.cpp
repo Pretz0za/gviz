@@ -32,8 +32,8 @@ TEST_CASE("LocalMovingSystem separates two triangles joined by one weak edge",
   Graph g = MakeTwoTriangles();
   DecoratedGraph<Graph> dg(g);
 
-  auto *community = dg.nodeSpace.SetPool<CommunityComponent>();
-  dg.nodeSpace.SetPool<NodeSizeComponent>();
+  auto *community = dg.SetNodePool<CommunityComponent>();
+  dg.SetNodePool<NodeSizeComponent>();
   for (uint32_t i = 0; i < 6; i++)
     community->Find(i)->community = CommunityID(i);
 
@@ -64,8 +64,8 @@ TEST_CASE("LocalMovingSystem leaves an isolated node as its own community",
   g.AddNode(); // node 6, no edges
 
   DecoratedGraph<Graph> dg(g);
-  auto *community = dg.nodeSpace.SetPool<CommunityComponent>();
-  dg.nodeSpace.SetPool<NodeSizeComponent>();
+  auto *community = dg.SetNodePool<CommunityComponent>();
+  dg.SetNodePool<NodeSizeComponent>();
   for (uint32_t i = 0; i < 7; i++)
     community->Find(i)->community = CommunityID(i);
 

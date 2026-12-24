@@ -10,8 +10,8 @@
 template <GraphLike G>
 LocalHeatGrip<G>::LocalHeatGrip(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)),
-      m_heatPool(dg.nodeSpace.template GetPool<LocalHeatComponent>()),
-      m_physicsPool(dg.nodeSpace.template GetPool<PhysicsComponent>()),
+      m_heatPool(dg.template GetNodePool<LocalHeatComponent>()),
+      m_physicsPool(dg.template GetNodePool<PhysicsComponent>()),
       m_dimension(dg.dimension) {}
 
 template <GraphLike G> void LocalHeatGrip<G>::Tick(DenseNodeID id) {

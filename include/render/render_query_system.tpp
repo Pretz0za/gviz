@@ -15,12 +15,12 @@ template <GraphLike G> bool ReadIs3D(DecoratedGraph<G> &dg) {
 template <GraphLike G>
 RenderQuerySystem<G>::RenderQuerySystem(DecoratedGraph<G> &dg)
     : m_graph(dg.graph),
-      m_position(dg.nodeSpace.template GetPool<PositionComponent>()),
-      m_radius(dg.nodeSpace.template GetPool<RadiusComponent>()),
-      m_nodeColor(dg.nodeSpace.template GetPool<ColorComponent>()),
-      m_edgeColor(dg.edgeSpace.template GetPool<ColorComponent>()),
-      m_bezier(dg.edgeSpace.template GetPool<CubicBezierComponent>()),
-      m_halfWidth(dg.edgeSpace.template GetPool<HalfWidthComponent>()),
+      m_position(dg.template GetNodePool<PositionComponent>()),
+      m_radius(dg.template GetNodePool<RadiusComponent>()),
+      m_nodeColor(dg.template GetNodePool<ColorComponent>()),
+      m_edgeColor(dg.template GetEdgePool<ColorComponent>()),
+      m_bezier(dg.template GetEdgePool<CubicBezierComponent>()),
+      m_halfWidth(dg.template GetEdgePool<HalfWidthComponent>()),
       m_visible(dg.template HasResource<VisibleNodesResource>()
                     ? dg.template GetResource<VisibleNodesResource>()
                     : nullptr) {}

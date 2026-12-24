@@ -28,7 +28,9 @@ fn vsEdge(@builtin(vertex_index) vid : u32,
   if (vid == 2u || vid == 4u || vid == 5u) { side = 1.0; }
 
   let clipEnd = mix(clipA, clipB, end);
-  let halfWidth = halfWidths[iid] * 0.5 + 0.5;
+  var rawHalfWidth = halfWidths[iid];
+  if (rawHalfWidth <= 0.0) { rawHalfWidth = G.edgeWidthPx; }
+  let halfWidth = rawHalfWidth * 0.5 + 0.5;
   let screen = mix(screenA, screenB, end) + normal * side * halfWidth;
   let clip = vec4f(screen * 2.0 / G.viewport * clipEnd.w, clipEnd.zw);
   var color = G.edgeColor;

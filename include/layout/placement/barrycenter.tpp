@@ -13,7 +13,7 @@
 template <GraphLike G>
 PositionBarrycentric<G>::PositionBarrycentric(DecoratedGraph<G> &dg)
     : m_graph(dg.graph), m_dimension(dg.dimension), m_knnSystem(dg) {
-  m_positions = dg.nodeSpace.template GetPool<PositionComponent>();
+  m_positions = dg.template GetNodePool<PositionComponent>();
 }
 
 template <GraphLike G>

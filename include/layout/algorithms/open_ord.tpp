@@ -57,7 +57,7 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::RunCoarsening() {
                                            clusterResult.clusterCount);
 
     auto *parentPool =
-        currentLevel.decorated.nodeSpace.SetPool<ParentComponent>();
+        currentLevel.decorated.SetNodePool<ParentComponent>();
     for (uint32_t i = 0; i < coarsened.parentOf.size(); i++)
       parentPool->Find(i)->parent = coarsened.parentOf[i];
 
@@ -210,7 +210,7 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::BeginLevel() {
       ZeroOut(p.pos, m_dimension);
   } else {
     auto *parentPool = m_levels[m_currentLevel]
-                           ->decorated.nodeSpace.GetPool<ParentComponent>();
+                           ->decorated.GetNodePool<ParentComponent>();
     for (uint32_t i = 0; i < positions.Size(); i++) {
       uint32_t parent = parentPool->Find(i)->parent.Raw();
       for (uint8_t d = 0; d < m_dimension; d++)

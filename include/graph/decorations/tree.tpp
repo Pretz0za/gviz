@@ -12,7 +12,7 @@ template <GraphLike G> bool DecorateTree(DecoratedGraph<G> &graph, NodeID root) 
   G &g = *graph.graph;
   uint32_t n = g.Size();
 
-  auto *parents = graph.nodeSpace.template SetPool<TreeNodeDecorator>();
+  auto *parents = graph.template SetNodePool<TreeNodeDecorator>();
 
   std::vector<bool> visited(n, false);
   std::vector<uint32_t> depth(n, 0);

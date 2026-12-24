@@ -4,12 +4,10 @@
 #include <algorithm>
 
 template <GraphLike G> void PositionAnimationSystem<G>::Init(DecoratedGraph<G> &dg) {
-  m_position = dg.nodeSpace.template GetPool<PositionComponent>();
+  m_position = dg.template GetNodePool<PositionComponent>();
   uint8_t dimension = m_position->Dimension();
-  m_from = dg.nodeSpace
-               .template SetPool<AnimationFromPositionComponent>(dimension);
-  m_to = dg.nodeSpace
-             .template SetPool<AnimationToPositionComponent>(dimension);
+  m_from = dg.template SetNodePool<AnimationFromPositionComponent>(dimension);
+  m_to = dg.template SetNodePool<AnimationToPositionComponent>(dimension);
 }
 
 template <GraphLike G> double PositionAnimationSystem<G>::CurrentAlpha() const {

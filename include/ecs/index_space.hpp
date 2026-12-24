@@ -27,7 +27,16 @@ public:
   EntityID Create();
   EntityID Create(EntityID sparseID);
 
+  // Create(EntityID) only ever adds a m_mapToDense entry when sparseID
+  // differs from the dense id it was assigned (see index_space.cpp), so an
+  // identity-mapped sparse id (the common case for a freshly-loaded Graph,
+  // where sparse and dense ids coincide by construction) is recovered here
+  // from m_mapToSparse -- a plain vector lookup -- before ever touching the
+  // hash map, instead of paying for a hash map entry per entity that would
+  // just map a number to itself.
   inline EntityID MapToDense(EntityID sparseID) const {
+    if (sparseID < m_mapToSparse.size() && m_mapToSparse[sparseID] == sparseID)
+      return sparseID;
     return m_mapToDense.at(sparseID);
   }
   inline EntityID MapToSparse(EntityID denseID) const {

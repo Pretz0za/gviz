@@ -46,15 +46,15 @@ TEST_CASE("LoadGexf applies node viz decorations", "[graph][io][gexf]") {
   std::istringstream input(kBasicGexf);
   auto owned = LoadGexf(input, 3);
 
-  auto *colors = owned.decorated.nodeSpace.GetPool<ColorComponent>();
+  auto *colors = owned.decorated.GetNodePool<ColorComponent>();
   REQUIRE(colors != nullptr);
   REQUIRE(colors->Find(0)->color == ((10u << 24) | (20u << 16) | (30u << 8) | 128u));
 
-  auto *radii = owned.decorated.nodeSpace.GetPool<RadiusComponent>();
+  auto *radii = owned.decorated.GetNodePool<RadiusComponent>();
   REQUIRE(radii != nullptr);
   REQUIRE(radii->Find(0)->radius == Catch::Approx(4.5));
 
-  auto *positions = owned.decorated.nodeSpace.GetPool<PositionComponent>();
+  auto *positions = owned.decorated.GetNodePool<PositionComponent>();
   REQUIRE(positions != nullptr);
   REQUIRE(positions->Find(0)->pos[0] == Catch::Approx(1.0));
   REQUIRE(positions->Find(0)->pos[1] == Catch::Approx(2.0));
@@ -65,11 +65,11 @@ TEST_CASE("LoadGexf applies edge viz decorations", "[graph][io][gexf]") {
   std::istringstream input(kBasicGexf);
   auto owned = LoadGexf(input);
 
-  auto *colors = owned.decorated.edgeSpace.GetPool<ColorComponent>();
+  auto *colors = owned.decorated.GetEdgePool<ColorComponent>();
   REQUIRE(colors != nullptr);
   REQUIRE(colors->Find(0)->color == ((1u << 24) | (2u << 16) | (3u << 8) | 255u));
 
-  auto *halfWidths = owned.decorated.edgeSpace.GetPool<HalfWidthComponent>();
+  auto *halfWidths = owned.decorated.GetEdgePool<HalfWidthComponent>();
   REQUIRE(halfWidths != nullptr);
   REQUIRE(halfWidths->Find(0)->halfWidth == Catch::Approx(2.0));
 }
@@ -87,7 +87,7 @@ TEST_CASE("LoadGexf applies node community decorations", "[graph][io][gexf]") {
   std::istringstream input(kCommunityGexf);
   auto owned = LoadGexf(input);
 
-  auto *communities = owned.decorated.nodeSpace.GetPool<CommunityComponent>();
+  auto *communities = owned.decorated.GetNodePool<CommunityComponent>();
   REQUIRE(communities != nullptr);
   REQUIRE(communities->Find(0)->community.Raw() == 5u);
   REQUIRE_FALSE(communities->Find(1)->community.IsValid());
@@ -104,8 +104,8 @@ TEST_CASE("LoadGexf leaves undecorated components absent", "[graph][io][gexf]") 
   auto owned = LoadGexf(input);
 
   REQUIRE_FALSE(owned.graph.IsDirected());
-  REQUIRE(owned.decorated.nodeSpace.GetPool<ColorComponent>() == nullptr);
-  REQUIRE(owned.decorated.nodeSpace.GetPool<PositionComponent>() == nullptr);
-  REQUIRE(owned.decorated.nodeSpace.GetPool<RadiusComponent>() == nullptr);
+  REQUIRE(owned.decorated.GetNodePool<ColorComponent>() == nullptr);
+  REQUIRE(owned.decorated.GetNodePool<PositionComponent>() == nullptr);
+  REQUIRE(owned.decorated.GetNodePool<RadiusComponent>() == nullptr);
   REQUIRE(owned.graph.GetWeight(EdgeID(0)) == Catch::Approx(1.0));
 }

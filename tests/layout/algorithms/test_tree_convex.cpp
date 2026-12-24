@@ -23,7 +23,7 @@ TEST_CASE("Single node places at origin", "[layout][algorithms][tree_convex]") {
   TreeConvexLayoutAlgorithm<Graph> alg(g, true, &algConfig);
   alg.Layout();
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   REQUIRE(positions->Find(0)->pos[0] == Catch::Approx(0.0));
   REQUIRE(positions->Find(0)->pos[1] == Catch::Approx(0.0));
 }
@@ -87,7 +87,7 @@ TEST_CASE("Bent-path children never collapse onto a duplicate sibling slope",
   TreeConvexLayoutAlgorithm<Graph> alg(g, false, &algConfig);
   alg.Layout();
 
-  auto *edgePool = alg.Decorated().edgeSpace.GetPool<ConvexEdgeDecorator>();
+  auto *edgePool = alg.Decorated().GetEdgePool<ConvexEdgeDecorator>();
   bool anyDuplicate = false;
   for (NodeID v : g.Nodes()) {
     std::vector<double> slopes;
@@ -137,7 +137,7 @@ namespace {
 // each step against OutNeighbors rather than raw pool indices.
 std::vector<double> ChainEdgeLengths(TreeConvexLayoutAlgorithm<Graph> &alg,
                                      Graph &g, const std::vector<NodeID> &nodes) {
-  auto *edgePool = alg.Decorated().edgeSpace.GetPool<ConvexEdgeDecorator>();
+  auto *edgePool = alg.Decorated().GetEdgePool<ConvexEdgeDecorator>();
   std::vector<double> lengths;
   for (size_t i = 0; i + 1 < nodes.size(); i++) {
     for (const AdjEntry &adj : g.OutNeighbors(nodes[i]))
@@ -200,7 +200,7 @@ TEST_CASE("SubtreeSize edge length mode grows edges leading into bigger subtrees
   alg.SetEdgeLengthFunction(EdgeLengthMode::SubtreeSize);
   alg.Layout(nodes[0]);
 
-  auto *edgePool = alg.Decorated().edgeSpace.GetPool<ConvexEdgeDecorator>();
+  auto *edgePool = alg.Decorated().GetEdgePool<ConvexEdgeDecorator>();
   double smallBranchLength = -1.0, bigBranchLength = -1.0;
   for (const AdjEntry &adj : g.OutNeighbors(nodes[0])) {
     double length = edgePool->Find(adj.edge.Raw())->length;
@@ -238,7 +238,7 @@ TEST_CASE("General tree produces a positive resolution and valid positions",
   REQUIRE(alg.AngularResolution() > 0.0);
   REQUIRE(alg.AngularResolution() <= std::numbers::pi);
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   bool anyNonZero = false;
   for (uint32_t i = 0; i < 13; i++) {
     PositionComponent *p = positions->Find(i);

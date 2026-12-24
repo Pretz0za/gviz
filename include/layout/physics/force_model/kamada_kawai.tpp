@@ -6,7 +6,7 @@
 template <GraphLike G>
 GRIPKamadaKawai<G>::GRIPKamadaKawai(DecoratedGraph<G> &dg, Configuration *config)
     : m_config(RequireConfiguration(config)),
-      m_physics(dg.nodeSpace.template GetPool<PhysicsComponent>()),
+      m_physics(dg.template GetNodePool<PhysicsComponent>()),
       m_distanceCalc(dg), m_dimension(dg.dimension) {}
 
 template <GraphLike G>

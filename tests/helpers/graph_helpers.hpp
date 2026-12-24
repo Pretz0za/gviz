@@ -42,25 +42,25 @@ inline DecoratedGraph<Graph> Decorate(Graph &g, uint8_t dimension = 2) {
 
 inline DenseComponentPool<PositionComponent> *
 WithPositions(DecoratedGraph<Graph> &dg, uint8_t dimension) {
-  return dg.nodeSpace.SetPool<PositionComponent>(dimension);
+  return dg.SetNodePool<PositionComponent>(dimension);
 }
 
 inline DenseComponentPool<PhysicsComponent> *WithPhysics(DecoratedGraph<Graph> &dg) {
-  return dg.nodeSpace.SetPool<PhysicsComponent>();
+  return dg.SetNodePool<PhysicsComponent>();
 }
 
 inline DenseComponentPool<LocalHeatComponent> *WithLocalHeat(DecoratedGraph<Graph> &dg) {
-  return dg.nodeSpace.SetPool<LocalHeatComponent>();
+  return dg.SetNodePool<LocalHeatComponent>();
 }
 
 inline DenseComponentPool<RadiusComponent> *
 WithRadius(DecoratedGraph<Graph> &dg, RadiusFunction fn = MANUAL) {
-  return dg.nodeSpace.SetPool<RadiusComponent>(fn);
+  return dg.SetNodePool<RadiusComponent>(fn);
 }
 
 inline DenseComponentPool<KNearestComponent> *WithKNearest(DecoratedGraph<Graph> &dg,
                                                            uint32_t k = 32) {
-  return dg.nodeSpace.SetPool<KNearestComponent>(k);
+  return dg.SetNodePool<KNearestComponent>(k);
 }
 
 // Sets a node's position in-place, regardless of the graph's dimension.

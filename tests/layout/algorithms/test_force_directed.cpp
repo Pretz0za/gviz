@@ -28,9 +28,9 @@ TEST_CASE("Construction registers position/physics/heat pools and a QuadTreeReso
   ForceDirectedLayoutAlgorithm<Graph, VanillaFruchtermanReingold<Graph>>::Configuration algConfig;
   ForceDirectedLayoutAlgorithm<Graph, VanillaFruchtermanReingold<Graph>> alg(g, &algConfig);
 
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<PositionComponent>() != nullptr);
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<PhysicsComponent>() != nullptr);
-  REQUIRE(alg.Decorated().nodeSpace.GetPool<ForceAtlasHeatComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<PositionComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<PhysicsComponent>() != nullptr);
+  REQUIRE(alg.Decorated().GetNodePool<ForceAtlasHeatComponent>() != nullptr);
   REQUIRE(alg.Decorated().HasResource<QuadTreeResource>());
 }
 
@@ -41,7 +41,7 @@ TEST_CASE("Construction randomizes every node's initial position within the "
   ForceDirectedLayoutAlgorithm<Graph, VanillaFruchtermanReingold<Graph>>::Configuration algConfig;
   ForceDirectedLayoutAlgorithm<Graph, VanillaFruchtermanReingold<Graph>> alg(g, &algConfig);
 
-  auto *positions = alg.Decorated().nodeSpace.GetPool<PositionComponent>();
+  auto *positions = alg.Decorated().GetNodePool<PositionComponent>();
   bool anyNonZero = false;
   for (uint32_t i = 0; i < 10; i++) {
     PositionComponent *p = positions->Find(i);

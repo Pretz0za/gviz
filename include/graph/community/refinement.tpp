@@ -10,8 +10,8 @@
 template <GraphLike G>
 RefinementSystem<G>::RefinementSystem(DecoratedGraph<G> &dg, Configuration *config)
     : m_dg(&dg), m_config(RequireConfiguration(config)),
-      m_community(dg.nodeSpace.template GetPool<CommunityComponent>()),
-      m_size(dg.nodeSpace.template GetPool<NodeSizeComponent>()) {}
+      m_community(dg.template GetNodePool<CommunityComponent>()),
+      m_size(dg.template GetNodePool<NodeSizeComponent>()) {}
 
 template <GraphLike G> void RefinementSystem<G>::Run(std::mt19937 &rng) {
   G &g = *m_dg->graph;
