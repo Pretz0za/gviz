@@ -51,6 +51,7 @@ private:
   bool Is3D() const;
   FrameData &FrameBuffer();
   bool ApplyFrame(const FrameData &fd);
+  void MarkFrameDirty();
 #ifdef GVIZ_DEBUG_CHARTS
   void SyncChartRecorder(ChartRecorderResource *resource);
 #endif

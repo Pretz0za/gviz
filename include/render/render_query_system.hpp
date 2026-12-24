@@ -22,6 +22,7 @@ struct FrameData {
 
   std::vector<float> bezierControlPoints; // required
   std::vector<float> halfWidths;
+  std::vector<uint8_t> edgeIsBezier; // parallel to halfWidths/edgeColors
 
   std::vector<float> nodeRectHalfHeights;
 

@@ -6,6 +6,7 @@
 
 #include <string>
 #include <unordered_set>
+#include <vector>
 #include <webgpu/webgpu.h>
 
 #ifdef GVIZ_DEBUG_CHARTS
@@ -74,8 +75,16 @@ struct Renderer::Impl {
   size_t halfWidthsCapacity = 0;
   size_t nodeRectHalfHeightsCapacity = 0;
   bool bindGroupDirty = true;
+  bool frameDataDirty = true;
+  bool viewDirty = true;
 
   FrameData frameData;
+
+  std::vector<uint32_t> culledNodeIds;
+  std::vector<uint32_t> culledEdges;
+  std::vector<float> culledHalfWidths;
+  std::vector<uint32_t> culledEdgeColors;
+  std::vector<float> culledBezierControlPoints;
 
   float edgeWidthPx = 2.0f;
   float nodeColor[4] = {0.85f, 0.85f, 0.95f, 1.0f};
@@ -113,6 +122,7 @@ struct Renderer::Impl {
                     WGPUBufferUsage usage, const char *label);
   void RebuildBindGroup();
   bool ApplyFrame(const FrameData &fd);
+  void RefilterForView(const FrameData &fd, uint32_t fbw, uint32_t fbh);
   void FrameCameraIfNeeded(const FrameData &fd);
   void FitToBounds();
   void FitToBounds(float minX, float minY, float maxX, float maxY);

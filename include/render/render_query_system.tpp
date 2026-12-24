@@ -49,6 +49,7 @@ void RenderQuerySystem<G>::ExtractFrameData(bool is3D, FrameData &out) {
   out.edgeColors.clear();
   out.bezierControlPoints.clear();
   out.halfWidths.clear();
+  out.edgeIsBezier.clear();
   out.nodeRectHalfHeights.clear();
   out.bboxValid = false;
 
@@ -199,6 +200,7 @@ void RenderQuerySystem<G>::ExtractBezierEdge(DenseEdgeID deid,
   }
   out.halfWidths.push_back(halfWidth);
   out.edgeColors.push_back(color);
+  out.edgeIsBezier.push_back(1);
 }
 
 template <GraphLike G>
@@ -215,4 +217,5 @@ void RenderQuerySystem<G>::ExtractStraightEdge(DenseNodeID a, DenseNodeID b,
   }
 
   out.halfWidths.push_back(HalfWidthAt(deid));
+  out.edgeIsBezier.push_back(0);
 }
