@@ -1,5 +1,6 @@
 #pragma once
 
+#include "graph/community/types.hpp"
 #include "graph/decorated_graph.hpp"
 #include "graph/graph.hpp"
 #include "graph/types.hpp"
@@ -101,6 +102,20 @@ template <> struct GexfNodeDecorator<PositionComponent> {
       pos->pos[1] = viz.attribute("y").as_double(0.0);
     if (dg.dimension > 2)
       pos->pos[2] = viz.attribute("z").as_double(0.0);
+  }
+};
+
+template <> struct GexfNodeDecorator<CommunityComponent> {
+  static void Apply(const pugi::xml_node &nodeXml, NodeID id,
+                     DecoratedGraph<Graph> &dg) {
+    pugi::xml_node community = nodeXml.child("gviz:community");
+    if (!community)
+      return;
+    auto *pool = dg.nodeSpace.GetPool<CommunityComponent>();
+    if (!pool)
+      pool = dg.nodeSpace.SetPool<CommunityComponent>();
+    pool->Find(id.Raw())->community =
+        CommunityID(community.attribute("id").as_uint());
   }
 };
 

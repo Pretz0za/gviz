@@ -1,11 +1,15 @@
 #include "graph/community/leiden.hpp"
+#include "graph/community/types.hpp"
 #include "graph/graph.hpp"
 #include "graph/io/gexf_loader.hpp"
+#include "graph/io/gexf_writer.hpp"
 #include "layout/algorithms/open_ord.hpp"
+#include "layout/components/half_width.hpp"
 #include "layout/components/position.hpp"
 #include "layout/components/radius.hpp"
 #include "render/components/color.hpp"
 #include "render/renderer.hpp"
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <limits>
@@ -135,31 +139,57 @@ int main(int argc, char **argv) {
   };
   applyDecorations(layout.Decorated());
 
-  Renderer renderer(1280, 720, "gviz renderDemo", layout.Decorated());
-  renderer.SetLockToFit(true);
-  renderer.SetEdgeColor(0.5f, 0.5f, 0.5f, 0.35f);
-
-#ifdef GVIZ_DEBUG_CHARTS
-  renderer.DebugConfigs().Add("Leiden", leidenConfig);
-  renderer.DebugConfigs().Add("OpenOrd", layoutConfig);
-#endif
-
-  bool rescaled = false;
-  while (renderer.Frame(layout.Decorated())) {
-    for (int i = 0; i < 5 && !layout.Done(); i++) {
-      if (layout.LevelDone()) {
-        if (!layout.AdvanceLevel())
-          break;
-        applyDecorations(layout.Decorated());
-      } else {
-        layout.Tick();
-      }
-    }
-    if (layout.Done() && !rescaled) {
-      RescaleToCanvas(layout.Decorated().nodeSpace.GetPool<PositionComponent>(), 900.0);
-      rescaled = true;
+  while (!layout.Done()) {
+    if (layout.LevelDone()) {
+      if (!layout.AdvanceLevel())
+        break;
+      applyDecorations(layout.Decorated());
+    } else {
+      layout.Tick();
     }
   }
+  RescaleToCanvas(layout.Decorated().nodeSpace.GetPool<PositionComponent>(), 900.0);
+
+  auto *finalCommunities = layout.Decorated().nodeSpace.SetPool<CommunityComponent>();
+  for (uint32_t i = 0; i < finalCommunities->Size(); i++)
+    finalCommunities->Find(i)->community = communities->Find(i)->community;
+
+  GexfWriter writer(*layout.Decorated().graph);
+  writer.WriteNodeComponent<PositionComponent>(layout.Decorated());
+  writer.WriteNodeComponent<ColorComponent>(layout.Decorated());
+  writer.WriteNodeComponent<RadiusComponent>(layout.Decorated());
+  writer.WriteNodeComponent<CommunityComponent>(layout.Decorated());
+  writer.WriteEdgeComponent<ColorComponent>(layout.Decorated());
+  writer.WriteEdgeComponent<HalfWidthComponent>(layout.Decorated());
+  writer.WriteResource<CommunityDetectionResource>(leiden.Decorated());
+  writer.Save("renderDemo.gexf");
+
+  Renderer renderer(1280, 720, "gviz renderDemo", layout.Decorated());
+  renderer.SetEdgeColor(0.5f, 0.5f, 0.5f, 0.35f);
+
+  auto *positions = layout.Decorated().nodeSpace.GetPool<PositionComponent>();
+  double centerX = 0.0, centerY = 0.0;
+  for (const auto &p : positions->Data()) {
+    centerX += p.pos[0];
+    centerY += p.pos[1];
+  }
+  size_t nodeCount = positions->Size();
+  centerX /= nodeCount;
+  centerY /= nodeCount;
+
+  std::vector<double> distances;
+  distances.reserve(nodeCount);
+  for (const auto &p : positions->Data())
+    distances.push_back(std::hypot(p.pos[0] - centerX, p.pos[1] - centerY));
+  std::sort(distances.begin(), distances.end());
+  double radius = std::max(distances[static_cast<size_t>(0.9 * (nodeCount - 1))], 1e-3);
+
+  renderer.FitToBounds(static_cast<float>(centerX - radius),
+                       static_cast<float>(centerY - radius),
+                       static_cast<float>(centerX + radius),
+                       static_cast<float>(centerY + radius));
+  renderer.RequestScreenshot("renderDemo.bmp");
+  renderer.Frame(layout.Decorated());
 
   return 0;
 }

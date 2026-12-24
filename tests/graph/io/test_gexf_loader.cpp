@@ -1,4 +1,5 @@
 #include "catch_amalgamated.hpp"
+#include "graph/community/types.hpp"
 #include "graph/io/gexf_loader.hpp"
 #include "layout/components/half_width.hpp"
 #include "layout/components/position.hpp"
@@ -71,6 +72,25 @@ TEST_CASE("LoadGexf applies edge viz decorations", "[graph][io][gexf]") {
   auto *halfWidths = owned.decorated.edgeSpace.GetPool<HalfWidthComponent>();
   REQUIRE(halfWidths != nullptr);
   REQUIRE(halfWidths->Find(0)->halfWidth == Catch::Approx(2.0));
+}
+
+TEST_CASE("LoadGexf applies node community decorations", "[graph][io][gexf]") {
+  constexpr const char *kCommunityGexf = R"(<?xml version="1.0"?>
+<gexf xmlns:gviz="http://gviz/1.0"><graph defaultedgetype="undirected">
+  <nodes>
+    <node id="a"><gviz:community id="5"/></node>
+    <node id="b"/>
+  </nodes>
+  <edges><edge id="0" source="a" target="b"/></edges>
+</graph></gexf>
+)";
+  std::istringstream input(kCommunityGexf);
+  auto owned = LoadGexf(input);
+
+  auto *communities = owned.decorated.nodeSpace.GetPool<CommunityComponent>();
+  REQUIRE(communities != nullptr);
+  REQUIRE(communities->Find(0)->community.Raw() == 5u);
+  REQUIRE_FALSE(communities->Find(1)->community.IsValid());
 }
 
 TEST_CASE("LoadGexf leaves undecorated components absent", "[graph][io][gexf]") {

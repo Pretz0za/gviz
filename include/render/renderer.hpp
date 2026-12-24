@@ -23,6 +23,7 @@ public:
   Renderer &operator=(const Renderer &) = delete;
 
   template <GraphLike G> bool Frame(DecoratedGraph<G> &dg);
+  bool Frame();
 
   void SetEdgeWidthPixels(float width);
   void SetNodeColor(float r, float g, float b, float a);
@@ -34,6 +35,7 @@ public:
   void SetLockToFit(bool enabled);
   bool LockToFit() const;
   void FitToBounds();
+  void FitToBounds(float minX, float minY, float maxX, float maxY);
 
   bool KeyPressed(char key);
 

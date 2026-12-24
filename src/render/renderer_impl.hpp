@@ -113,6 +113,7 @@ struct Renderer::Impl {
   bool ApplyFrame(const FrameData &fd);
   void FrameCameraIfNeeded(const FrameData &fd);
   void FitToBounds();
+  void FitToBounds(float minX, float minY, float maxX, float maxY);
   void ComputeViewProj(float outMat[16], uint32_t fbw, uint32_t fbh) const;
   bool ConsumeKeyPress(int key);
 

@@ -12,23 +12,24 @@ constexpr float kOrbitSensitivity = 0.006f; // radians per pixel
 } // namespace
 
 namespace {
-void FitToBBox(OrbitCamera &camera, const FrameData &fd) {
+void FitToBBox(OrbitCamera &camera, const float bboxMin[3],
+              const float bboxMax[3]) {
   float center[3];
   for (int i = 0; i < 3; i++)
-    center[i] = (fd.bboxMin[i] + fd.bboxMax[i]) * 0.5f;
+    center[i] = (bboxMin[i] + bboxMax[i]) * 0.5f;
   std::copy(center, center + 3, camera.target);
 
   if (camera.is3D) {
     float ext[3];
     for (int i = 0; i < 3; i++)
-      ext[i] = fd.bboxMax[i] - fd.bboxMin[i];
+      ext[i] = bboxMax[i] - bboxMin[i];
     float radius =
         0.5f * std::sqrt(ext[0] * ext[0] + ext[1] * ext[1] + ext[2] * ext[2]);
     radius = std::max(radius, 1e-3f);
     camera.distance = radius / std::sin(kFovY * 0.5f) * 1.15f;
   } else {
-    float halfW = std::max((fd.bboxMax[0] - fd.bboxMin[0]) * 0.5f, 1e-3f) * 1.15f;
-    float halfH = std::max((fd.bboxMax[1] - fd.bboxMin[1]) * 0.5f, 1e-3f) * 1.15f;
+    float halfW = std::max((bboxMax[0] - bboxMin[0]) * 0.5f, 1e-3f) * 1.15f;
+    float halfH = std::max((bboxMax[1] - bboxMin[1]) * 0.5f, 1e-3f) * 1.15f;
     camera.distance = std::max(halfW, halfH);
   }
 }
@@ -41,14 +42,22 @@ void Renderer::Impl::FrameCameraIfNeeded(const FrameData &fd) {
   if (!camera.lockToFit && camera.initialized)
     return;
 
-  FitToBBox(camera, fd);
+  FitToBBox(camera, fd.bboxMin, fd.bboxMax);
   camera.initialized = true;
 }
 
 void Renderer::Impl::FitToBounds() {
   if (!frameData.bboxValid)
     return;
-  FitToBBox(camera, frameData);
+  FitToBBox(camera, frameData.bboxMin, frameData.bboxMax);
+  camera.initialized = true;
+}
+
+void Renderer::Impl::FitToBounds(float minX, float minY, float maxX,
+                                 float maxY) {
+  float bboxMin[3] = {minX, minY, 0.0f};
+  float bboxMax[3] = {maxX, maxY, 0.0f};
+  FitToBBox(camera, bboxMin, bboxMax);
   camera.initialized = true;
 }
 

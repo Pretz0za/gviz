@@ -19,6 +19,8 @@ FrameData &Renderer::FrameBuffer() { return m_impl->frameData; }
 
 bool Renderer::ApplyFrame(const FrameData &fd) { return m_impl->ApplyFrame(fd); }
 
+bool Renderer::Frame() { return ApplyFrame(FrameBuffer()); }
+
 void Renderer::SetEdgeWidthPixels(float width) { m_impl->edgeWidthPx = width; }
 
 void Renderer::SetNodeColor(float r, float g, float b, float a) {
@@ -51,6 +53,10 @@ void Renderer::SetLockToFit(bool enabled) { m_impl->camera.lockToFit = enabled; 
 bool Renderer::LockToFit() const { return m_impl->camera.lockToFit; }
 
 void Renderer::FitToBounds() { m_impl->FitToBounds(); }
+
+void Renderer::FitToBounds(float minX, float minY, float maxX, float maxY) {
+  m_impl->FitToBounds(minX, minY, maxX, maxY);
+}
 
 bool Renderer::KeyPressed(char key) {
   return m_impl->ConsumeKeyPress(static_cast<int>(key));

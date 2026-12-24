@@ -45,6 +45,9 @@ add_library(gviz ${GVIZ_LIB_TYPE}
 	src/graph/graph.cpp
 	src/graph/subgraph.cpp
 	src/graph/io/gexf_loader.cpp
+	src/graph/io/gexf_arena.cpp
+	src/graph/io/gexf_stream_scanner.cpp
+	src/graph/io/gexf_writer.cpp
 
 	src/ds/bfs_scratch.cpp
 
@@ -218,6 +221,9 @@ if(GVIZ_BUILD_RENDER)
 
     add_executable(renderDemo examples/renderDemo.cpp)
     target_link_libraries(renderDemo PRIVATE gvizRender gviz)
+
+    add_executable(gexfViewDemo examples/gexfViewDemo.cpp)
+    target_link_libraries(gexfViewDemo PRIVATE gvizRender gviz)
 
     add_executable(treeDemo examples/treeDemo.cpp)
     target_link_libraries(treeDemo PRIVATE gvizRender gviz)
