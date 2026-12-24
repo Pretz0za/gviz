@@ -126,15 +126,34 @@ Supporting planarity infrastructure (`PlanarRotationSystem`, Boyer-Myrvold
 planarity testing/embedding, `TriangulationSystem`) backs the tree and
 Schnyder algorithms but isn't itself a layout algorithm.
 
+## Graph I/O
+
+Loaders live under `include/graph/io/` (+ a format's own `src/graph/io/`
+implementation) and produce an `OwnedDecoratedGraph<Graph>`
+(`include/graph/owned_decorated_graph.hpp`): a `Graph` and the
+`DecoratedGraph<Graph>` built over it, kept together since the latter only
+ever holds a pointer back to the former. `GraphBuilder`
+(`include/graph/io/graph_builder.hpp`) is the format-agnostic half of any
+loader for a text format with its own external node ids (gexf, graphml, dot,
+csv edge lists, ...): it maps those ids to dense `NodeID`s as it sees them
+and hands back the `OwnedDecoratedGraph` once building is done.
+
+`LoadGexf` (`include/graph/io/gexf_loader.hpp`) is the first such loader,
+parsing `.gexf` with a vendored pugixml. Which `.gexf` viz elements it
+applies is driven by `GexfNodeDecorator<T>`/`GexfEdgeDecorator<T>`
+(`src/graph/io/gexf_decorators.hpp`): a component opts in by specializing
+one of these for itself, so adding support for another component -- or
+another format reusing the same `GraphBuilder` -- never touches the loader's
+core parsing loop. Currently specialized: `ColorComponent` (`viz:color`,
+node and edge), `RadiusComponent` (`viz:size`), `PositionComponent`
+(`viz:position`), and `HalfWidthComponent` (`viz:thickness`, edge only).
+
 ## To Be Implemented
 1. **Interactivity.** Click-to-pick a vertex, inspect its data, and highlight
    its in/out neighbors in the rendered view.
-2. **`.gexf` import.** Parse `.gexf` files into a `DecoratedGraph`, using the
-   decoration to carry `.gexf`-specific viz elements; this may require
-   layout algorithm constructors to accept a `DecoratedGraph` directly.
-3. **End-to-end GUI.** Possibly a full application shell around the
+2. **End-to-end GUI.** Possibly a full application shell around the
    renderer, rather than code-driven demos.
-4. **GUI widget system.** A widget is the renderer-side analog of a System:
+3. **GUI widget system.** A widget is the renderer-side analog of a System:
    it consumes a subset of component pools and/or resources and produces a
    rendered widget as output, instead of producing derived component data.
    Widgets would be orchestrated and composed through the renderer API, so

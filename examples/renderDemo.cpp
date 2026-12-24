@@ -1,6 +1,6 @@
-#include "../tests/helpers/real_graphs.hpp"
 #include "graph/community/leiden.hpp"
 #include "graph/graph.hpp"
+#include "graph/io/gexf_loader.hpp"
 #include "layout/algorithms/open_ord.hpp"
 #include "layout/components/position.hpp"
 #include "layout/components/radius.hpp"
@@ -11,17 +11,6 @@
 #include <limits>
 #include <unordered_map>
 #include <vector>
-
-static Graph BuildLesMiserables() {
-  Graph g;
-  std::vector<NodeID> nodes;
-  nodes.reserve(test_helpers::kLesMiserablesNodeCount);
-  for (uint32_t i = 0; i < test_helpers::kLesMiserablesNodeCount; i++)
-    nodes.push_back(g.AddNode());
-  for (const auto &e : test_helpers::kLesMiserablesEdges)
-    g.AddEdge(nodes[e.u], nodes[e.v], static_cast<float>(e.w));
-  return g;
-}
 
 static uint32_t PackColor(float r, float g, float b, float a) {
   auto c = [](float v) { return static_cast<uint32_t>(v * 255.0f) & 0xFFu; };
@@ -72,8 +61,10 @@ static void RescaleToCanvas(DenseComponentPool<PositionComponent> *positions,
   }
 }
 
-int main() {
-  Graph g = BuildLesMiserables();
+int main(int argc, char **argv) {
+  const char *path = argc > 1 ? argv[1] : "data/wikipedia_link_en_top100k.gexf";
+  auto owned = LoadGexf(std::filesystem::path(path));
+  Graph &g = owned.graph;
 
   LeidenCommunityDetector<Graph>::Configuration leidenConfig;
   // At gamma=0.05 (CPM's default-scale resolution) Leiden finds one
@@ -117,18 +108,34 @@ int main() {
   layout.RunCoarsening();
   layout.BeginLevel();
 
-  auto &dg = layout.Decorated();
-  auto *colors = dg.nodeSpace.SetPool<ColorComponent>();
-  for (uint32_t i = 0; i < colors->Size(); i++) {
-    uint32_t id = communities->Find(i)->community.Raw();
-    colors->Find(i)->color = CommunityColor(communityIndex[id]);
-  }
+  // OpenOrdLayoutAlgorithm::BeginLevel() (called again by every AdvanceLevel())
+  // replaces its internal level state wholesale, so any previously-obtained
+  // Decorated() reference goes stale the moment the level changes -- holding
+  // one across AdvanceLevel() calls is a use-after-free. Les Miserables never
+  // triggers this (it's smaller than minGraphSize, so RunCoarsening() never
+  // coarsens and AdvanceLevel() never actually swaps levels), but a graph
+  // large enough to coarsen does. So: re-fetch Decorated() after every level
+  // change instead of caching it, and redo the per-node decoration each time
+  // too, since a fresh level's DecoratedGraph starts with none of it. Earlier
+  // (coarsened) levels have fewer nodes than `communities` was sized for --
+  // their node indices don't correspond to original-graph node indices --
+  // so skip decorating until the level that matches communities' size, i.e.
+  // the finest/original level, which is what Done() ends on anyway.
+  auto applyDecorations = [&](auto &levelDg) {
+    auto *colors = levelDg.nodeSpace.template SetPool<ColorComponent>();
+    if (colors->Size() != communities->Size())
+      return;
+    for (uint32_t i = 0; i < colors->Size(); i++) {
+      uint32_t id = communities->Find(i)->community.Raw();
+      colors->Find(i)->color = CommunityColor(communityIndex[id]);
+    }
+    auto *radii = levelDg.nodeSpace.template SetPool<RadiusComponent>(MANUAL);
+    for (uint32_t i = 0; i < radii->Size(); i++)
+      radii->Find(i)->radius = 10.0;
+  };
+  applyDecorations(layout.Decorated());
 
-  auto *radii = dg.nodeSpace.SetPool<RadiusComponent>(MANUAL);
-  for (uint32_t i = 0; i < radii->Size(); i++)
-    radii->Find(i)->radius = 10.0;
-
-  Renderer renderer(1280, 720, "gviz renderDemo", dg);
+  Renderer renderer(1280, 720, "gviz renderDemo", layout.Decorated());
   renderer.SetLockToFit(true);
   renderer.SetEdgeColor(0.5f, 0.5f, 0.5f, 0.35f);
 
@@ -138,17 +145,18 @@ int main() {
 #endif
 
   bool rescaled = false;
-  while (renderer.Frame(dg)) {
+  while (renderer.Frame(layout.Decorated())) {
     for (int i = 0; i < 5 && !layout.Done(); i++) {
       if (layout.LevelDone()) {
         if (!layout.AdvanceLevel())
           break;
+        applyDecorations(layout.Decorated());
       } else {
         layout.Tick();
       }
     }
     if (layout.Done() && !rescaled) {
-      RescaleToCanvas(dg.nodeSpace.GetPool<PositionComponent>(), 900.0);
+      RescaleToCanvas(layout.Decorated().nodeSpace.GetPool<PositionComponent>(), 900.0);
       rescaled = true;
     }
   }

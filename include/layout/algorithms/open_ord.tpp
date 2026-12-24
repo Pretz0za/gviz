@@ -24,7 +24,6 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::RunCoarsening() {
 
   View view(m_graph);
   auto level0 = std::make_unique<OpenOrdLevel>(ToPlainGraph(view));
-  level0->decorated.Init(level0->graph);
   m_levels.push_back(std::move(level0));
 
   AverageLinkClustering clustering(&m_config->clusteringConfig);
@@ -64,7 +63,6 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::RunCoarsening() {
 
     auto nextLevel =
         std::make_unique<OpenOrdLevel>(std::move(coarsened.coarse));
-    nextLevel->decorated.Init(nextLevel->graph);
     m_levels.push_back(std::move(nextLevel));
   }
 

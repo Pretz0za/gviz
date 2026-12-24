@@ -32,12 +32,19 @@ add_library(planar STATIC
 )
 target_include_directories(planar PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third-party/)
 
+# Vendored pugixml (MIT), used by the gexf loader to parse XML.
+add_library(pugixml STATIC
+    third-party/pugixml/src/pugixml.cpp
+)
+target_include_directories(pugixml PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third-party/pugixml/src)
+
 add_library(gviz ${GVIZ_LIB_TYPE}
 	# cpp files here
 	src/ecs/index_space.cpp
 
 	src/graph/graph.cpp
 	src/graph/subgraph.cpp
+	src/graph/io/gexf_loader.cpp
 
 	src/ds/bfs_scratch.cpp
 
@@ -62,6 +69,7 @@ target_link_libraries(gviz
     PRIVATE
     m
     planar
+    pugixml
 )
 
 if(GVIZ_DEBUG_CHARTS)
