@@ -1,6 +1,7 @@
 #pragma once
 
 #include "concept/graphLike.hpp"
+#include "concurrency/thread_pool.hpp"
 #include "config/configuration.hpp"
 #include "graph/decorated_graph.hpp"
 #include "graph/graph.hpp"
@@ -44,6 +45,8 @@ public:
     uint32_t coarseningIterations = 50;
     uint32_t minGraphSize = 100;
     uint32_t maxLevels = 8;
+    // 0 means "use ThreadPool::DefaultThreadCount()" (hardware_concurrency).
+    uint32_t threadCount = 0;
 
     AnnealingPhaseSet defaultPhases = DefaultAnnealingPhases();
     AnnealingPhaseSet refinementPhases = DefaultRefinementPhases();
@@ -57,6 +60,7 @@ public:
     Configuration WithCoarseningIterations(uint32_t v) { coarseningIterations = v; return *this; }
     Configuration WithMinGraphSize(uint32_t v) { minGraphSize = v; return *this; }
     Configuration WithMaxLevels(uint32_t v) { maxLevels = v; return *this; }
+    Configuration WithThreadCount(uint32_t v) { threadCount = v; return *this; }
 
     std::vector<ConfigField> Fields() override {
       std::vector<ConfigField> fields = {
@@ -64,6 +68,7 @@ public:
           {"Coarsening Iterations", &coarseningIterations, ConfigFieldType::UInt32, 1.0, 100'000.0},
           {"Min Graph Size", &minGraphSize, ConfigFieldType::UInt32, 1.0, 1'000'000.0},
           {"Max Levels", &maxLevels, ConfigFieldType::UInt32, 0.0, 64.0},
+          {"Thread Count", &threadCount, ConfigFieldType::UInt32, 0.0, 256.0},
       };
       AppendAnnealingPhaseFields(fields, "Coarsest Level", defaultPhases);
       AppendAnnealingPhaseFields(fields, "Refinement Level", refinementPhases);
@@ -96,6 +101,13 @@ private:
   std::vector<ClusterCandidateEdge> buildCandidateEdges(Graph &g,
                                                         const std::vector<double> &positions) const;
 
+  // One Jacobi round for state's current node set: rebuilds the density
+  // grid and the max-pairwise-distance bound (both already once-per-
+  // iteration, so they compose cleanly with a snapshot), takes a read-only
+  // snapshot of the live position buffer, then updates every node in
+  // parallel against that frozen snapshot.
+  void parallelTick(OpenOrdLevelState<Graph> &state, const AnnealingPhase &phase);
+
   Configuration *m_config;
   uint8_t m_dimension;
   G *m_graph;
@@ -104,6 +116,11 @@ private:
   uint32_t m_levelCount = 0;
   uint32_t m_currentLevel = 0;
   std::unique_ptr<OpenOrdLevelState<Graph>> m_state;
+
+  // Constructed once and reused for this algorithm's whole lifetime --
+  // including across level changes (RunCoarsening/BeginLevel/AdvanceLevel),
+  // which only ever replace m_state, never m_pool.
+  ThreadPool m_pool;
 };
 
 #include "layout/algorithms/open_ord.tpp"

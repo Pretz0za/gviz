@@ -1,6 +1,7 @@
 #pragma once
 
 #include "concept/graphLike.hpp"
+#include "concurrency/thread_pool.hpp"
 #include "config/configuration.hpp"
 #include "graph/decorated_graph.hpp"
 #include "layout/components/position.hpp"
@@ -49,7 +50,12 @@ public:
 
   Configuration *Config() { return m_config; }
 
-  void Rebuild();
+  // When pool is non-null, each worker bins its own assigned node range
+  // into a private local histogram (no shared mutable state while workers
+  // run), and the local histograms are merged into m_counts in one cheap
+  // sequential pass afterward -- the grid is only resolution^2 cells, so
+  // that merge is cheap even though it's single-threaded.
+  void Rebuild(ThreadPool *pool = nullptr);
   double DensityAt(const double *point) const;
 
 private:
