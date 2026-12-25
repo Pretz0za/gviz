@@ -49,45 +49,81 @@
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/ecs/index_space.cpp.o -c /home/aziz/Projects/gviz/src/ecs/index_space.cpp",
+  "command": "/usr/bin/c++  -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/pugixml.dir/third-party/pugixml/src/pugixml.cpp.o -c /home/aziz/Projects/gviz/third-party/pugixml/src/pugixml.cpp",
+  "file": "/home/aziz/Projects/gviz/third-party/pugixml/src/pugixml.cpp",
+  "output": "CMakeFiles/pugixml.dir/third-party/pugixml/src/pugixml.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/ecs/index_space.cpp.o -c /home/aziz/Projects/gviz/src/ecs/index_space.cpp",
   "file": "/home/aziz/Projects/gviz/src/ecs/index_space.cpp",
   "output": "CMakeFiles/gviz.dir/src/ecs/index_space.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/graph.cpp.o -c /home/aziz/Projects/gviz/src/graph/graph.cpp",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/graph.cpp.o -c /home/aziz/Projects/gviz/src/graph/graph.cpp",
   "file": "/home/aziz/Projects/gviz/src/graph/graph.cpp",
   "output": "CMakeFiles/gviz.dir/src/graph/graph.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/subgraph.cpp.o -c /home/aziz/Projects/gviz/src/graph/subgraph.cpp",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/subgraph.cpp.o -c /home/aziz/Projects/gviz/src/graph/subgraph.cpp",
   "file": "/home/aziz/Projects/gviz/src/graph/subgraph.cpp",
   "output": "CMakeFiles/gviz.dir/src/graph/subgraph.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/ds/bfs_scratch.cpp.o -c /home/aziz/Projects/gviz/src/ds/bfs_scratch.cpp",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/io/gexf_loader.cpp.o -c /home/aziz/Projects/gviz/src/graph/io/gexf_loader.cpp",
+  "file": "/home/aziz/Projects/gviz/src/graph/io/gexf_loader.cpp",
+  "output": "CMakeFiles/gviz.dir/src/graph/io/gexf_loader.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/io/gexf_arena.cpp.o -c /home/aziz/Projects/gviz/src/graph/io/gexf_arena.cpp",
+  "file": "/home/aziz/Projects/gviz/src/graph/io/gexf_arena.cpp",
+  "output": "CMakeFiles/gviz.dir/src/graph/io/gexf_arena.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/io/gexf_stream_scanner.cpp.o -c /home/aziz/Projects/gviz/src/graph/io/gexf_stream_scanner.cpp",
+  "file": "/home/aziz/Projects/gviz/src/graph/io/gexf_stream_scanner.cpp",
+  "output": "CMakeFiles/gviz.dir/src/graph/io/gexf_stream_scanner.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/io/gexf_writer.cpp.o -c /home/aziz/Projects/gviz/src/graph/io/gexf_writer.cpp",
+  "file": "/home/aziz/Projects/gviz/src/graph/io/gexf_writer.cpp",
+  "output": "CMakeFiles/gviz.dir/src/graph/io/gexf_writer.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/ds/bfs_scratch.cpp.o -c /home/aziz/Projects/gviz/src/ds/bfs_scratch.cpp",
   "file": "/home/aziz/Projects/gviz/src/ds/bfs_scratch.cpp",
   "output": "CMakeFiles/gviz.dir/src/ds/bfs_scratch.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/layout/placement/helpers.cpp.o -c /home/aziz/Projects/gviz/src/layout/placement/helpers.cpp",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/concurrency/thread_pool.cpp.o -c /home/aziz/Projects/gviz/src/concurrency/thread_pool.cpp",
+  "file": "/home/aziz/Projects/gviz/src/concurrency/thread_pool.cpp",
+  "output": "CMakeFiles/gviz.dir/src/concurrency/thread_pool.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/layout/placement/helpers.cpp.o -c /home/aziz/Projects/gviz/src/layout/placement/helpers.cpp",
   "file": "/home/aziz/Projects/gviz/src/layout/placement/helpers.cpp",
   "output": "CMakeFiles/gviz.dir/src/layout/placement/helpers.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/layout/planarity/boyer_myrvold.cpp.o -c /home/aziz/Projects/gviz/src/layout/planarity/boyer_myrvold.cpp",
-  "file": "/home/aziz/Projects/gviz/src/layout/planarity/boyer_myrvold.cpp",
-  "output": "CMakeFiles/gviz.dir/src/layout/planarity/boyer_myrvold.cpp.o"
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party -I/home/aziz/Projects/gviz/third-party/pugixml/src -g -std=gnu++23 -fPIC -o CMakeFiles/gviz.dir/src/graph/decorations/boyer_myrvold.cpp.o -c /home/aziz/Projects/gviz/src/graph/decorations/boyer_myrvold.cpp",
+  "file": "/home/aziz/Projects/gviz/src/graph/decorations/boyer_myrvold.cpp",
+  "output": "CMakeFiles/gviz.dir/src/graph/decorations/boyer_myrvold.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
-  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -g -std=gnu++23 -fPIE -o CMakeFiles/main.dir/main.cpp.o -c /home/aziz/Projects/gviz/main.cpp",
-  "file": "/home/aziz/Projects/gviz/main.cpp",
-  "output": "CMakeFiles/main.dir/main.cpp.o"
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/include -g -std=gnu++23 -fPIE -o CMakeFiles/openOrdBenchmark.dir/examples/openOrdBenchmark.cpp.o -c /home/aziz/Projects/gviz/examples/openOrdBenchmark.cpp",
+  "file": "/home/aziz/Projects/gviz/examples/openOrdBenchmark.cpp",
+  "output": "CMakeFiles/openOrdBenchmark.dir/examples/openOrdBenchmark.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
@@ -187,6 +223,12 @@
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -DIMGUI_IMPL_WEBGPU_BACKEND_WGPU -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party/imgui -I/home/aziz/Projects/gviz/third-party/imgui/backends -I/home/aziz/Projects/gviz/third-party/glfw/include -isystem /home/aziz/Projects/gviz/third-party/wgpu-native/include -g -std=gnu++23 -fPIE -o CMakeFiles/gexfViewDemo.dir/examples/gexfViewDemo.cpp.o -c /home/aziz/Projects/gviz/examples/gexfViewDemo.cpp",
+  "file": "/home/aziz/Projects/gviz/examples/gexfViewDemo.cpp",
+  "output": "CMakeFiles/gexfViewDemo.dir/examples/gexfViewDemo.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
   "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -DIMGUI_IMPL_WEBGPU_BACKEND_WGPU -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party/imgui -I/home/aziz/Projects/gviz/third-party/imgui/backends -I/home/aziz/Projects/gviz/third-party/glfw/include -isystem /home/aziz/Projects/gviz/third-party/wgpu-native/include -g -std=gnu++23 -fPIE -o CMakeFiles/treeDemo.dir/examples/treeDemo.cpp.o -c /home/aziz/Projects/gviz/examples/treeDemo.cpp",
   "file": "/home/aziz/Projects/gviz/examples/treeDemo.cpp",
   "output": "CMakeFiles/treeDemo.dir/examples/treeDemo.cpp.o"
@@ -208,6 +250,12 @@
   "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -DIMGUI_IMPL_WEBGPU_BACKEND_WGPU -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party/imgui -I/home/aziz/Projects/gviz/third-party/imgui/backends -I/home/aziz/Projects/gviz/third-party/glfw/include -isystem /home/aziz/Projects/gviz/third-party/wgpu-native/include -g -std=gnu++23 -fPIE -o CMakeFiles/springDemo.dir/examples/springDemo.cpp.o -c /home/aziz/Projects/gviz/examples/springDemo.cpp",
   "file": "/home/aziz/Projects/gviz/examples/springDemo.cpp",
   "output": "CMakeFiles/springDemo.dir/examples/springDemo.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render",
+  "command": "/usr/bin/c++ -DGVIZ_DEBUG_CHARTS -DIMGUI_IMPL_WEBGPU_BACKEND_WGPU -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/third-party/imgui -I/home/aziz/Projects/gviz/third-party/imgui/backends -I/home/aziz/Projects/gviz/third-party/glfw/include -isystem /home/aziz/Projects/gviz/third-party/wgpu-native/include -g -std=gnu++23 -fPIE -o CMakeFiles/rtDemo.dir/examples/rtDemo.cpp.o -c /home/aziz/Projects/gviz/examples/rtDemo.cpp",
+  "file": "/home/aziz/Projects/gviz/examples/rtDemo.cpp",
+  "output": "CMakeFiles/rtDemo.dir/examples/rtDemo.cpp.o"
 },
 {
   "directory": "/home/aziz/Projects/gviz/build-render/glfw-build/src",
@@ -364,5 +412,329 @@
   "command": "/usr/bin/cc -DHAVE_MEMFD_CREATE -D_DEFAULT_SOURCE -D_GLFW_WAYLAND -D_GLFW_X11 -I/home/aziz/Projects/gviz/third-party/glfw/include -I/home/aziz/Projects/gviz/third-party/glfw/src -I/home/aziz/Projects/gviz/build-render/glfw-build/src -g -std=c99 -fPIC -Wall -o CMakeFiles/glfw.dir/posix_poll.c.o -c /home/aziz/Projects/gviz/third-party/glfw/src/posix_poll.c",
   "file": "/home/aziz/Projects/gviz/third-party/glfw/src/posix_poll.c",
   "output": "glfw-build/src/CMakeFiles/glfw.dir/posix_poll.c.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIC -o CMakeFiles/catch2.dir/__/third-party/catch2/catch_amalgamated.cpp.o -c /home/aziz/Projects/gviz/third-party/catch2/catch_amalgamated.cpp",
+  "file": "/home/aziz/Projects/gviz/third-party/catch2/catch_amalgamated.cpp",
+  "output": "tests/CMakeFiles/catch2.dir/__/third-party/catch2/catch_amalgamated.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/concept/test_graph_like.cpp.o -c /home/aziz/Projects/gviz/tests/concept/test_graph_like.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/concept/test_graph_like.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/concept/test_graph_like.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/concurrency/test_thread_pool.cpp.o -c /home/aziz/Projects/gviz/tests/concurrency/test_thread_pool.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/concurrency/test_thread_pool.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/concurrency/test_thread_pool.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ds/test_bfs_scratch.cpp.o -c /home/aziz/Projects/gviz/tests/ds/test_bfs_scratch.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ds/test_bfs_scratch.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ds/test_bfs_scratch.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ds/test_bitset.cpp.o -c /home/aziz/Projects/gviz/tests/ds/test_bitset.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ds/test_bitset.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ds/test_bitset.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ds/test_quadtree.cpp.o -c /home/aziz/Projects/gviz/tests/ds/test_quadtree.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ds/test_quadtree.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ds/test_quadtree.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ds/test_state_machine.cpp.o -c /home/aziz/Projects/gviz/tests/ds/test_state_machine.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ds/test_state_machine.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ds/test_state_machine.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ds/test_typed_bitset.cpp.o -c /home/aziz/Projects/gviz/tests/ds/test_typed_bitset.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ds/test_typed_bitset.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ds/test_typed_bitset.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ds/test_vector.cpp.o -c /home/aziz/Projects/gviz/tests/ds/test_vector.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ds/test_vector.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ds/test_vector.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ecs/test_exceptions.cpp.o -c /home/aziz/Projects/gviz/tests/ecs/test_exceptions.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ecs/test_exceptions.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ecs/test_exceptions.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ecs/test_handle.cpp.o -c /home/aziz/Projects/gviz/tests/ecs/test_handle.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ecs/test_handle.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ecs/test_handle.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ecs/test_index_space.cpp.o -c /home/aziz/Projects/gviz/tests/ecs/test_index_space.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ecs/test_index_space.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ecs/test_index_space.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/ecs/test_resource.cpp.o -c /home/aziz/Projects/gviz/tests/ecs/test_resource.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/ecs/test_resource.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/ecs/test_resource.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/community/test_aggregation.cpp.o -c /home/aziz/Projects/gviz/tests/graph/community/test_aggregation.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/community/test_aggregation.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/community/test_aggregation.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/community/test_leiden.cpp.o -c /home/aziz/Projects/gviz/tests/graph/community/test_leiden.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/community/test_leiden.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/community/test_leiden.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/community/test_local_moving.cpp.o -c /home/aziz/Projects/gviz/tests/graph/community/test_local_moving.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/community/test_local_moving.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/community/test_local_moving.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/community/test_refinement.cpp.o -c /home/aziz/Projects/gviz/tests/graph/community/test_refinement.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/community/test_refinement.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/community/test_refinement.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/io/test_gexf_loader.cpp.o -c /home/aziz/Projects/gviz/tests/graph/io/test_gexf_loader.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/io/test_gexf_loader.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/io/test_gexf_loader.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/io/test_gexf_writer.cpp.o -c /home/aziz/Projects/gviz/tests/graph/io/test_gexf_writer.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/io/test_gexf_writer.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/io/test_gexf_writer.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/search/test_knearest.cpp.o -c /home/aziz/Projects/gviz/tests/graph/search/test_knearest.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/search/test_knearest.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/search/test_knearest.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/test_decorated_graph.cpp.o -c /home/aziz/Projects/gviz/tests/graph/test_decorated_graph.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/test_decorated_graph.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/test_decorated_graph.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/test_graph.cpp.o -c /home/aziz/Projects/gviz/tests/graph/test_graph.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/test_graph.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/test_graph.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/graph/test_subgraph.cpp.o -c /home/aziz/Projects/gviz/tests/graph/test_subgraph.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/graph/test_subgraph.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/graph/test_subgraph.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_force_directed.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_force_directed.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_force_directed.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_force_directed.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_grip.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_grip.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_grip.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_grip.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_open_ord.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_open_ord.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_open_ord.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_open_ord.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_reingold_tilford.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_reingold_tilford.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_reingold_tilford.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_reingold_tilford.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_sankey.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_sankey.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_sankey.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_sankey.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_spring.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_spring.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_spring.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_spring.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/algorithms/test_tree_convex.cpp.o -c /home/aziz/Projects/gviz/tests/layout/algorithms/test_tree_convex.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/algorithms/test_tree_convex.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/algorithms/test_tree_convex.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/annealing/test_schedule.cpp.o -c /home/aziz/Projects/gviz/tests/layout/annealing/test_schedule.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/annealing/test_schedule.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/annealing/test_schedule.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/clustering/test_average_link.cpp.o -c /home/aziz/Projects/gviz/tests/layout/clustering/test_average_link.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/clustering/test_average_link.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/clustering/test_average_link.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/clustering/test_coarsen.cpp.o -c /home/aziz/Projects/gviz/tests/layout/clustering/test_coarsen.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/clustering/test_coarsen.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/clustering/test_coarsen.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/components/test_knearest_component.cpp.o -c /home/aziz/Projects/gviz/tests/layout/components/test_knearest_component.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/components/test_knearest_component.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/components/test_knearest_component.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/components/test_position.cpp.o -c /home/aziz/Projects/gviz/tests/layout/components/test_position.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/components/test_position.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/components/test_position.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/components/test_radius.cpp.o -c /home/aziz/Projects/gviz/tests/layout/components/test_radius.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/components/test_radius.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/components/test_radius.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/concept/test_force_model.cpp.o -c /home/aziz/Projects/gviz/tests/layout/concept/test_force_model.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/concept/test_force_model.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/concept/test_force_model.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/density/test_density_grid.cpp.o -c /home/aziz/Projects/gviz/tests/layout/density/test_density_grid.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/density/test_density_grid.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/density/test_density_grid.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/filtration/test_mis_filtration.cpp.o -c /home/aziz/Projects/gviz/tests/layout/filtration/test_mis_filtration.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/filtration/test_mis_filtration.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/filtration/test_mis_filtration.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/heat/test_force_atlas_heat.cpp.o -c /home/aziz/Projects/gviz/tests/layout/heat/test_force_atlas_heat.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/heat/test_force_atlas_heat.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/heat/test_force_atlas_heat.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/heat/test_localheat_grip.cpp.o -c /home/aziz/Projects/gviz/tests/layout/heat/test_localheat_grip.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/heat/test_localheat_grip.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/heat/test_localheat_grip.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/helpers/test_distance.cpp.o -c /home/aziz/Projects/gviz/tests/layout/helpers/test_distance.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/helpers/test_distance.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/helpers/test_distance.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/physics/test_fruchterman_reingold.cpp.o -c /home/aziz/Projects/gviz/tests/layout/physics/test_fruchterman_reingold.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/physics/test_fruchterman_reingold.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/physics/test_fruchterman_reingold.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/physics/test_gravity.cpp.o -c /home/aziz/Projects/gviz/tests/layout/physics/test_gravity.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/physics/test_gravity.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/physics/test_gravity.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/physics/test_grip_physics.cpp.o -c /home/aziz/Projects/gviz/tests/layout/physics/test_grip_physics.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/physics/test_grip_physics.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/physics/test_grip_physics.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/physics/test_kamada_kawai.cpp.o -c /home/aziz/Projects/gviz/tests/layout/physics/test_kamada_kawai.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/physics/test_kamada_kawai.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/physics/test_kamada_kawai.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/physics/test_linlog.cpp.o -c /home/aziz/Projects/gviz/tests/layout/physics/test_linlog.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/physics/test_linlog.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/physics/test_linlog.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/physics/test_open_ord_physics.cpp.o -c /home/aziz/Projects/gviz/tests/layout/physics/test_open_ord_physics.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/physics/test_open_ord_physics.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/physics/test_open_ord_physics.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/placement/test_barrycenter.cpp.o -c /home/aziz/Projects/gviz/tests/layout/placement/test_barrycenter.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/placement/test_barrycenter.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/placement/test_barrycenter.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/placement/test_helpers.cpp.o -c /home/aziz/Projects/gviz/tests/layout/placement/test_helpers.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/placement/test_helpers.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/placement/test_helpers.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/layout/placement/test_randomized.cpp.o -c /home/aziz/Projects/gviz/tests/layout/placement/test_randomized.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/layout/placement/test_randomized.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/layout/placement/test_randomized.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/main.cpp.o -c /home/aziz/Projects/gviz/tests/main.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/main.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/main.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/memory/test_arena.cpp.o -c /home/aziz/Projects/gviz/tests/memory/test_arena.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/memory/test_arena.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/memory/test_arena.cpp.o"
+},
+{
+  "directory": "/home/aziz/Projects/gviz/build-render/tests",
+  "command": "/usr/bin/c++ -DCATCH_AMALGAMATED_CUSTOM_MAIN -DGVIZ_DEBUG_CHARTS -I/home/aziz/Projects/gviz/tests -I/home/aziz/Projects/gviz/tests/../src -I/home/aziz/Projects/gviz/include -I/home/aziz/Projects/gviz/tests/../third-party/catch2 -g -std=gnu++23 -fPIE -o CMakeFiles/gviz_tests.dir/render/test_render_query_system.cpp.o -c /home/aziz/Projects/gviz/tests/render/test_render_query_system.cpp",
+  "file": "/home/aziz/Projects/gviz/tests/render/test_render_query_system.cpp",
+  "output": "tests/CMakeFiles/gviz_tests.dir/render/test_render_query_system.cpp.o"
 }
 ]

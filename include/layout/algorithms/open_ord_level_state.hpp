@@ -23,23 +23,20 @@ public:
 
   OpenOrdLevelState(GT &graph, uint8_t dimension,
                     typename DensityGridSystem<View>::Configuration *densityConfig,
-                    typename OpenOrdPhysicsSystem<GT>::Configuration *physicsConfig)
+                    typename OpenOrdPhysicsSystem<GT>::Configuration *physicsConfig,
+                    bool setupRadiusPool = true)
       : m_view(&graph), m_dg(m_view) {
     m_dg.dimension = dimension;
     m_positions = m_dg.template SetNodePool<PositionComponent>(dimension);
 
-    // Size nodes by degree (Michaelis-Menten saturation, see
-    // RadiusComponent) so OpenOrdPhysicsSystem's DistanceCalculationSystem
-    // sees real, non-uniform node boundaries instead of defaulting to a
-    // flat MANUAL radius for every node.
-    auto *degree = m_dg.template SetNodePool<DegreeComponent>();
-    for (uint32_t i = 0; i < graph.Size(); i++) {
-      NodeID sparse = graph.MapToSparse(DenseNodeID{i});
-      DegreeComponent *d = degree->Find(i);
-      d->in = graph.InDegree(sparse);
-      d->out = graph.OutDegree(sparse);
+    if (setupRadiusPool) {
+      auto *degree = m_dg.template SetNodePool<DegreeComponent>();
+      for (uint32_t i = 0; i < graph.Size(); i++) {
+        NodeID sparse = graph.MapToSparse(DenseNodeID{i});
+        degree->Find(i)->out = graph.OutDegree(sparse);
+      }
+      m_dg.template SetNodePool<RadiusComponent>(MICHEALIS_MENTEN, degree);
     }
-    m_dg.template SetNodePool<RadiusComponent>(MICHEALIS_MENTEN, degree);
 
     m_density = std::make_unique<DensityGridSystem<View>>(m_dg, densityConfig);
     m_physics = std::make_unique<OpenOrdPhysicsSystem<GT>>(m_dg, m_density.get(), physicsConfig);

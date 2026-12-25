@@ -7,8 +7,8 @@
 #include "graph/undirected_view.hpp"
 #include "layout/annealing/phase.hpp"
 #include "layout/components/position.hpp"
+#include "layout/components/radius.hpp"
 #include "layout/density/density_grid.hpp"
-#include "layout/helpers/distance.hpp"
 #include <cstdint>
 #include <random>
 #include <vector>
@@ -29,12 +29,15 @@ public:
     Configuration() = default;
 
     uint32_t randomSeed = 1;
+    bool radiusAwareDistance = true;
 
     Configuration WithRandomSeed(uint32_t v) { randomSeed = v; return *this; }
+    Configuration WithRadiusAwareDistance(bool v) { radiusAwareDistance = v; return *this; }
 
     std::vector<ConfigField> Fields() override {
       return {
           {"Random Seed", &randomSeed, ConfigFieldType::UInt32, 0.0, 1'000'000.0},
+          {"Radius-Aware Distance", &radiusAwareDistance, ConfigFieldType::Bool, 0.0, 1.0},
       };
     }
   };
@@ -86,7 +89,7 @@ private:
   View *m_view;
   DensityGridSystem<View> *m_density;
   DenseComponentPool<PositionComponent> *m_positions;
-  DistanceCalculationSystem<View> m_distanceCalc;
+  DenseComponentPool<RadiusComponent> *m_radius;
   uint8_t m_dimension;
   // Only touched when snapshot is null (the serial path, preserved
   // byte-for-byte). The parallel path never reads or writes this -- see

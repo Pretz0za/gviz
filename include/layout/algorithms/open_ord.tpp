@@ -75,7 +75,8 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::RunCoarsening() {
 template <GraphLike G>
 std::vector<double> OpenOrdLayoutAlgorithm<G>::runClusteringLayout(Graph &g) {
   OpenOrdLevelState<Graph> state(g, m_dimension, &m_config->densityConfig,
-                                 &m_config->physicsConfig);
+                                 &m_config->physicsConfig,
+                                 m_config->setupRadiusPool);
   auto &positions = state.Positions()->Data();
   for (auto &p : positions)
     ZeroOut(p.pos, m_dimension);
@@ -197,7 +198,7 @@ template <GraphLike G> void OpenOrdLayoutAlgorithm<G>::BeginLevel() {
 
   m_state = std::make_unique<OpenOrdLevelState<Graph>>(
       m_levels[m_currentLevel]->graph, m_dimension, &m_config->densityConfig,
-      &m_config->physicsConfig);
+      &m_config->physicsConfig, m_config->setupRadiusPool);
 
   auto &positions = m_state->Positions()->Data();
   if (first) {

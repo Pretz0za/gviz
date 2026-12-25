@@ -4,7 +4,6 @@
 #include "graph/io/gexf_loader.hpp"
 #include "graph/io/gexf_writer.hpp"
 #include "layout/algorithms/open_ord.hpp"
-#include "layout/components/half_width.hpp"
 #include "layout/components/position.hpp"
 #include "layout/components/radius.hpp"
 #include "render/components/color.hpp"
@@ -66,44 +65,18 @@ static void RescaleToCanvas(DenseComponentPool<PositionComponent> *positions,
 }
 
 int main(int argc, char **argv) {
-  const char *path = argc > 1 ? argv[1] : "data/wikipedia_link_en_top100k.gexf";
+  const char *path = argc > 1 ? argv[1] : "data/data.gexf";
   auto owned = LoadGexf(std::filesystem::path(path));
   Graph &g = owned.graph;
 
-  LeidenCommunityDetector<Graph>::Configuration leidenConfig;
-  // At gamma=0.05 (CPM's default-scale resolution) Leiden finds one
-  // dominant community covering ~70% of the graph plus a scattering of
-  // singletons -- technically correct (it's genuinely the best-connected
-  // partition at that resolution) but it reads as "one blob" on screen.
-  // A higher gamma trades some of that structural purity for a partition
-  // that's actually legible as multiple clusters.
-  leidenConfig.gamma = 0.3;
-  leidenConfig.theta = 0.1;
-  leidenConfig.seed = 7;
-  LeidenCommunityDetector<Graph> leiden(g, &leidenConfig);
-  leiden.Run();
-
-  auto *communities = leiden.Decorated().GetNodePool<CommunityComponent>();
-
-  std::unordered_map<uint32_t, uint32_t> communityIndex;
-  for (uint32_t i = 0; i < communities->Size(); i++) {
-    uint32_t id = communities->Find(i)->community.Raw();
-    communityIndex.try_emplace(id, static_cast<uint32_t>(communityIndex.size()));
-  }
-
+  // Run OpenOrd to completion first. AdvanceLevel() replaces the internal
+  // level state wholesale, so Decorated() must be re-fetched each time
+  // rather than cached -- but since nothing needs to be decorated mid-layout
+  // anymore (coloring happens once below, after both algorithms are done),
+  // there's nothing to re-apply across level changes.
   OpenOrdLayoutAlgorithm<Graph>::Configuration layoutConfig;
-  layoutConfig.totalIterations = 150;
+  layoutConfig.totalIterations = 2000;
   layoutConfig.minGraphSize = 1000;
-  // The default density weight/cellSize are deliberately generic (see
-  // DensityGridSystem::Configuration); Les Miserables' edge weights run up
-  // to 31, so density needs to be tuned up to actually compete with
-  // attraction at this graph's scale instead of being swamped by it. Damping
-  // is scaled down too: at the shipped default, the Gauss-Seidel
-  // barrier-jump pulls so decisively toward each neighborhood's centroid
-  // that repeated application collapses the whole layout onto its dominant
-  // eigenvector -- a near-perfect line -- regardless of density weight;
-  // weaker damping lets density actually compete often enough to keep both
-  // dimensions alive.
   layoutConfig.densityConfig.weight = 1e7;
   layoutConfig.densityConfig.cellSize = 100.0;
   for (AnnealingPhase &phase : layoutConfig.finalPhases)
@@ -112,43 +85,21 @@ int main(int argc, char **argv) {
   layout.RunCoarsening();
   layout.BeginLevel();
 
-  // OpenOrdLayoutAlgorithm::BeginLevel() (called again by every AdvanceLevel())
-  // replaces its internal level state wholesale, so any previously-obtained
-  // Decorated() reference goes stale the moment the level changes -- holding
-  // one across AdvanceLevel() calls is a use-after-free. Les Miserables never
-  // triggers this (it's smaller than minGraphSize, so RunCoarsening() never
-  // coarsens and AdvanceLevel() never actually swaps levels), but a graph
-  // large enough to coarsen does. So: re-fetch Decorated() after every level
-  // change instead of caching it, and redo the per-node decoration each time
-  // too, since a fresh level's DecoratedGraph starts with none of it. Earlier
-  // (coarsened) levels have fewer nodes than `communities` was sized for --
-  // their node indices don't correspond to original-graph node indices --
-  // so skip decorating until the level that matches communities' size, i.e.
-  // the finest/original level, which is what Done() ends on anyway.
-  auto applyDecorations = [&](auto &levelDg) {
-    auto *colors = levelDg.template SetNodePool<ColorComponent>();
-    if (colors->Size() != communities->Size())
-      return;
-    for (uint32_t i = 0; i < colors->Size(); i++) {
-      uint32_t id = communities->Find(i)->community.Raw();
-      colors->Find(i)->color = CommunityColor(communityIndex[id]);
-    }
-    auto *radii = levelDg.template SetNodePool<RadiusComponent>(MANUAL);
-    for (uint32_t i = 0; i < radii->Size(); i++)
-      radii->Find(i)->radius = 10.0;
-  };
-  applyDecorations(layout.Decorated());
-
   while (!layout.Done()) {
     if (layout.LevelDone()) {
       if (!layout.AdvanceLevel())
         break;
-      applyDecorations(layout.Decorated());
     } else {
       layout.Tick();
     }
   }
   RescaleToCanvas(layout.Decorated().GetNodePool<PositionComponent>(), 900.0);
+
+  // Leiden runs on the fully laid-out graph.
+  LeidenCommunityDetector<Graph>::Configuration leidenConfig;
+  LeidenCommunityDetector<Graph> leiden(g, &leidenConfig);
+  leiden.Run();
+  auto *communities = leiden.Decorated().GetNodePool<CommunityComponent>();
 
   auto *finalCommunities = layout.Decorated().SetNodePool<CommunityComponent>();
   for (uint32_t i = 0; i < finalCommunities->Size(); i++)
@@ -156,13 +107,23 @@ int main(int argc, char **argv) {
 
   GexfWriter writer(*layout.Decorated().graph);
   writer.WriteNodeComponent<PositionComponent>(layout.Decorated());
-  writer.WriteNodeComponent<ColorComponent>(layout.Decorated());
-  writer.WriteNodeComponent<RadiusComponent>(layout.Decorated());
   writer.WriteNodeComponent<CommunityComponent>(layout.Decorated());
-  writer.WriteEdgeComponent<ColorComponent>(layout.Decorated());
-  writer.WriteEdgeComponent<HalfWidthComponent>(layout.Decorated());
-  writer.WriteResource<CommunityDetectionResource>(leiden.Decorated());
   writer.Save("renderDemo.gexf");
+
+  // Color coding below is only for the on-screen render, not written to file.
+  std::unordered_map<uint32_t, uint32_t> communityIndex;
+  for (uint32_t i = 0; i < communities->Size(); i++) {
+    uint32_t id = communities->Find(i)->community.Raw();
+    communityIndex.try_emplace(id, static_cast<uint32_t>(communityIndex.size()));
+  }
+  auto *colors = layout.Decorated().SetNodePool<ColorComponent>();
+  for (uint32_t i = 0; i < colors->Size(); i++) {
+    uint32_t id = communities->Find(i)->community.Raw();
+    colors->Find(i)->color = CommunityColor(communityIndex[id]);
+  }
+  auto *radii = layout.Decorated().SetNodePool<RadiusComponent>(MANUAL);
+  for (uint32_t i = 0; i < radii->Size(); i++)
+    radii->Find(i)->radius = 10.0;
 
   Renderer renderer(1280, 720, "gviz renderDemo", layout.Decorated());
   renderer.SetEdgeColor(0.5f, 0.5f, 0.5f, 0.35f);

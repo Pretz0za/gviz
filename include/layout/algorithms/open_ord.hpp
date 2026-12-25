@@ -47,6 +47,7 @@ public:
     uint32_t maxLevels = 8;
     // 0 means "use ThreadPool::DefaultThreadCount()" (hardware_concurrency).
     uint32_t threadCount = 0;
+    bool setupRadiusPool = true;
 
     AnnealingPhaseSet defaultPhases = DefaultAnnealingPhases();
     AnnealingPhaseSet refinementPhases = DefaultRefinementPhases();
@@ -61,6 +62,7 @@ public:
     Configuration WithMinGraphSize(uint32_t v) { minGraphSize = v; return *this; }
     Configuration WithMaxLevels(uint32_t v) { maxLevels = v; return *this; }
     Configuration WithThreadCount(uint32_t v) { threadCount = v; return *this; }
+    Configuration WithSetupRadiusPool(bool v) { setupRadiusPool = v; return *this; }
 
     std::vector<ConfigField> Fields() override {
       std::vector<ConfigField> fields = {
@@ -69,6 +71,7 @@ public:
           {"Min Graph Size", &minGraphSize, ConfigFieldType::UInt32, 1.0, 1'000'000.0},
           {"Max Levels", &maxLevels, ConfigFieldType::UInt32, 0.0, 64.0},
           {"Thread Count", &threadCount, ConfigFieldType::UInt32, 0.0, 256.0},
+          {"Setup Radius Pool", &setupRadiusPool, ConfigFieldType::Bool, 0.0, 1.0},
       };
       AppendAnnealingPhaseFields(fields, "Coarsest Level", defaultPhases);
       AppendAnnealingPhaseFields(fields, "Refinement Level", refinementPhases);

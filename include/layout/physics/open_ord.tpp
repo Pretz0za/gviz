@@ -17,10 +17,12 @@ OpenOrdPhysicsSystem<G>::OpenOrdPhysicsSystem(DecoratedGraph<View> &dg,
     : m_config(RequireConfiguration(config)), m_view(dg.graph),
       m_density(density),
       m_positions(dg.template GetNodePool<PositionComponent>()),
-      m_distanceCalc(dg),
+      m_radius(dg.template GetNodePool<RadiusComponent>()),
       m_dimension(dg.dimension), m_rng(m_config->randomSeed) {
   if (m_positions == nullptr)
     throw MissingResourceException<PositionComponent>();
+  if (m_radius == nullptr)
+    m_radius = dg.template SetNodePool<RadiusComponent>();
 }
 
 template <GraphLike G>
@@ -99,6 +101,8 @@ void OpenOrdPhysicsSystem<G>::UpdateNode(DenseNodeID v,
                              ? snapshot + static_cast<size_t>(u.Raw()) * m_dimension
                              : m_positions->Find(u.Raw())->pos;
     double d = Distance(currPos, uSrc, m_dimension);
+    if (m_config->radiusAwareDistance)
+      d -= m_radius->Find(v.Raw())->radius + m_radius->Find(u.Raw())->radius;
     double w = static_cast<double>(m_view->GetWeight(adj.edge));
     neighbors.push_back({uSrc, w, d});
     if (d < closestDist) {
